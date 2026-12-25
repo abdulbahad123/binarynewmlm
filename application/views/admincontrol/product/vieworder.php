@@ -753,7 +753,9 @@ $(document).ready(function() {
 
     // Smooth scroll to sections
     $('a[href^="#"]').on('click', function(e) {
-        const target = $(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        if (!href || href === '#' || href.length < 2) return;
+        const target = $(href);
         if (target.length) {
             e.preventDefault();
             $('html, body').animate({
