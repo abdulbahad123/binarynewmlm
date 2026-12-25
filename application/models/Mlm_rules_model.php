@@ -257,6 +257,34 @@ class Mlm_rules_model extends CI_Model {
     }
 
     /**
+     * Determine whether minimum purchase enforcement applies to a user at checkout.
+     * Required only for first-time / unactivated buyers; optional for already-active members.
+     */
+    public function isMinPurchaseRequiredForUser($userId = 0) {
+        $settings = $this->getSettings();
+        if (empty($settings['enabled']) || empty($settings['enforce_min_purchase_checkout']) || (float)$settings['min_purchase_amount'] <= 0) {
+            return false;
+        }
+
+        $userId = (int)$userId;
+        if ($userId <= 0) {
+            return true;
+        }
+
+        $user = $this->db->select('is_mlm_active')->get_where('users', ['id' => $userId])->row_array();
+        if (!empty($user['is_mlm_active'])) {
+            return false;
+        }
+
+        $approvedQualifying = $this->db->query(
+            "SELECT id FROM `order` WHERE user_id = ? AND status = 1 AND total >= ? LIMIT 1",
+            [$userId, (float)$settings['min_purchase_amount']]
+        )->row_array();
+
+        return empty($approvedQualifying);
+    }
+
+    /**
      * Enforce the configured maximum earning limit (e.g. ₹10,00,000) per member.
      * Returns the allowed amount (0 if limit already reached).
      */

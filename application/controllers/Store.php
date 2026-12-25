@@ -1397,11 +1397,13 @@ public function ajax_login(){
 
 		$this->load->model('Mlm_rules_model');
 		$mlmRules = $this->Mlm_rules_model->getSettings();
-		if (!empty($mlmRules['enabled']) && !empty($mlmRules['enforce_min_purchase_checkout']) && (float)$mlmRules['min_purchase_amount'] > 0) {
+		$loggedBuyer = $this->Cart->is_logged();
+		$buyerId = !empty($loggedBuyer['id']) ? (int)$loggedBuyer['id'] : 0;
+		if ($this->Mlm_rules_model->isMinPurchaseRequiredForUser($buyerId)) {
 			$orderGrandTotal = isset($totals['total']['amount']) ? (float)$totals['total']['amount'] : (float)$check_total_for_skip_payment;
 			if ($orderGrandTotal < (float)$mlmRules['min_purchase_amount']) {
 				echo json_encode([
-					'error' => 'Minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . ' to place an order.'
+					'error' => 'First-time minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . ' to activate your account.'
 				]);
 				die();
 			}
@@ -2009,9 +2011,10 @@ public function ajax_login(){
 
 	        $this->load->model('Mlm_rules_model');
 	        $mlmRules = $this->Mlm_rules_model->getSettings();
-	        if (!empty($mlmRules['enabled']) && !empty($mlmRules['enforce_min_purchase_checkout']) && (float)$mlmRules['min_purchase_amount'] > 0) {
+	        $orderBuyerId = (int)($order['user_id'] ?? 0);
+	        if ($this->Mlm_rules_model->isMinPurchaseRequiredForUser($orderBuyerId)) {
 	            if ((float)($order['total'] ?? 0) < (float)$mlmRules['min_purchase_amount']) {
-	                $json['errors']['payment_proof'] = 'Minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . '. Please add more items to complete your order.';
+	                $json['errors']['payment_proof'] = 'First-time minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . '. Please add more items to complete your order.';
 	                echo json_encode($json);
 	                die();
 	            }
@@ -2139,10 +2142,11 @@ public function ajax_login(){
 
 			$this->load->model('Mlm_rules_model');
 			$mlmRules = $this->Mlm_rules_model->getSettings();
-			if (!empty($mlmRules['enabled']) && !empty($mlmRules['enforce_min_purchase_checkout']) && (float)$mlmRules['min_purchase_amount'] > 0) {
+			$orderBuyerId = (int)($order['user_id'] ?? 0);
+			if ($this->Mlm_rules_model->isMinPurchaseRequiredForUser($orderBuyerId)) {
 				if ((float)($order['total'] ?? 0) < (float)$mlmRules['min_purchase_amount']) {
 					echo json_encode([
-						'warning' => 'Minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . '. Your order cannot be completed below the minimum amount.'
+						'warning' => 'First-time minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . '. Your order cannot be completed below the minimum amount.'
 					]);
 					die();
 				}

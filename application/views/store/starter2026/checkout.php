@@ -377,8 +377,11 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
             <?php
                 $CI_chk =& get_instance();
                 $CI_chk->load->model('Mlm_rules_model');
+                $CI_chk->load->model('Cart');
                 $mlmCheckoutRules = $CI_chk->Mlm_rules_model->getSettings();
-                $minPurchaseReq = (!empty($mlmCheckoutRules['enabled']) && !empty($mlmCheckoutRules['enforce_min_purchase_checkout'])) ? (float)($mlmCheckoutRules['min_purchase_amount'] ?? 0) : 0;
+                $loggedBuyer = $CI_chk->Cart->is_logged();
+                $loggedBuyerId = !empty($loggedBuyer['id']) ? (int)$loggedBuyer['id'] : 0;
+                $minPurchaseReq = $CI_chk->Mlm_rules_model->isMinPurchaseRequiredForUser($loggedBuyerId) ? (float)($mlmCheckoutRules['min_purchase_amount'] ?? 0) : 0;
                 $currentGrandTotal = isset($totals['total']['amount']) ? (float)$totals['total']['amount'] : 0;
                 if ($currentGrandTotal <= 0 && !empty($totals)) {
                     $lastTot = end($totals);
