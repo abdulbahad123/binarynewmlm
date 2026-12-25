@@ -173,11 +173,22 @@
                                 <button class="btn btn-primary btn-sm rounded-pill px-3">
                                     <i class="bi bi-search me-1"></i><?= __('user.filter') ?>
                                 </button>
-                                <?php if(isset($walletauto_withdrawal) && $walletauto_withdrawal==1) { ?>
+                                <?php
+                                    $CI_w =& get_instance();
+                                    $CI_w->load->model('Mlm_rules_model');
+                                    $mlmW = $CI_w->Mlm_rules_model->getSettings();
+                                    $monthlyPayoutOnly = !empty($mlmW['enabled']) && !empty($mlmW['monthly_payout_enabled']);
+                                    $payoutDay = (int)($mlmW['monthly_payout_day'] ?? 5);
+                                ?>
+                                <?php if ($monthlyPayoutOnly): ?>
+                                <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3" disabled>
+                                    <i class="bi bi-calendar-check me-1"></i>Auto Payout on Day <?= $payoutDay ?> of Month
+                                </button>
+                                <?php elseif(isset($walletauto_withdrawal) && $walletauto_withdrawal==1): ?>
                                 <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3" disabled>
                                     <i class="bi bi-robot me-1"></i><?= __('user.auto_withdrawal_active') ?>
                                 </button>
-                                <?php } else { ?>
+                                <?php else: ?>
                                 <button type="button" class="btn btn-success btn-sm rounded-pill px-3 withdrawal-all">
                                     <i class="bi bi-check2-square me-1"></i><?= __('user.withdrawal_selected') ?>
                                 </button>
@@ -185,7 +196,7 @@
                                     <i class="bi bi-cash-stack me-1"></i><?= __('user.withdrawal_all') ?>
                                     <span class="badge bg-light text-dark ms-1"><?= c_format($wallet_unpaid_amount) ?></span>
                                 </button>
-                                <?php } ?>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>

@@ -130,7 +130,18 @@
 										<button class="btn btn-primary btn-lg">
 											<i class="fas fa-search me-1"></i><?= __('user.filter') ?>
 										</button>
-										<?php if($allow_with){ ?>
+										<?php
+											$CI_w =& get_instance();
+											$CI_w->load->model('Mlm_rules_model');
+											$mlmW = $CI_w->Mlm_rules_model->getSettings();
+											$monthlyPayoutOnly = !empty($mlmW['enabled']) && !empty($mlmW['monthly_payout_enabled']);
+											$payoutDay = (int)($mlmW['monthly_payout_day'] ?? 5);
+										?>
+										<?php if($monthlyPayoutOnly){ ?>
+											<button type="button" class="btn btn-outline-info btn-lg" disabled>
+												<i class="fas fa-calendar-check me-2"></i>Auto Payout on Day <?= $payoutDay ?> of Month
+											</button>
+										<?php } elseif($allow_with){ ?>
 											<button type="button" class="btn btn-success btn-lg withdrawal-all">
 												<i class="fas fa-money-bill-wave me-2"></i><?= __('user.withdrawal_all') ?> 
 												<span class="badge bg-light text-success ms-2"><?= c_format($totals['wallet_unpaid_amount']) ?></span>

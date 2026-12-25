@@ -8879,6 +8879,15 @@ public function integration_tools_form_post() {
 			$userdetails = $this->userdetails();
 			if(!$userdetails){ redirect('/', 'refresh'); }
 
+			$this->load->model('Mlm_rules_model');
+			$mlmRules = $this->Mlm_rules_model->getSettings();
+			if (!empty($mlmRules['enabled']) && !empty($mlmRules['monthly_payout_enabled'])) {
+				$day = (int)($mlmRules['monthly_payout_day'] ?? 5);
+				$data['danger'] = "Manual withdrawal requests are disabled. Payouts are processed automatically on day {$day} of every month.";
+				$json['html'] = $this->load->view('usercontrol/users/parts/withdrawal_modal', $data, true);
+				echo json_encode($json); die;
+			}
+
 			$site_setting = $this->Product_model->getSettings('site');
 			
 			$ids = $this->input->post("ids",true);
