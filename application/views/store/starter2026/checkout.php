@@ -209,6 +209,7 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                         <div id="checkout-auth-panel-register" class="s26-auth-box border-0 p-0 shadow-none bg-transparent d-none">
                             <form id="register-form">
                                 <input type="hidden" name="store_checkout" value="1">
+                                <input type="hidden" name="PhoneNumberInput" value="">
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <label class="s26-form-label"><?= __('store.first_name') ?></label>
@@ -258,18 +259,13 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                                 </div>
                                 <script type="text/javascript">
                                     var tel_inputre = intlTelInput(document.querySelector("#phoneregister"), {
-                                        initialCountry: "auto",
+                                        initialCountry: "in",
+                                        preferredCountries: ["in", "us", "gb", "ae"],
                                         utilsScript: "<?= base_url('/assets/plugins/tel/js/utils.js?1562189064761') ?>",
                                         separateDialCode: true,
                                         dropdownContainer: document.body,
                                         placeholderNumberType: "MOBILE",
-                                        autoPlaceholder: "aggressive",
-                                        geoIpLookup: function(success, failure) {
-                                            $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
-                                                var countryCode = (resp && resp.country) ? resp.country : "";
-                                                success(countryCode);
-                                            });
-                                        },
+                                        autoPlaceholder: "aggressive"
                                     });
                                 </script>
                                 <div class="row g-3 mb-3">
@@ -954,7 +950,11 @@ $("#login-form").on('submit', function(){
                 $.each(result['errors'], function(i,j){
                     if(i=='captch_response' && typeof gcaptch['client_login'] != 'undefined') grecaptcha.reset(gcaptch['client_login']);
                     $ele = $this.find('[name="' + i + '"]');
-                    if($ele.length){ $ele.parents(".form-group").addClass("has-error"); $ele.after("<span class='text-danger'>" + j + "</span>"); }
+                    if($ele.length){
+                        var $wrap = $ele.closest('.col-md-6, .mb-3, .form-group');
+                        $wrap.addClass("has-error");
+                        $wrap.append("<span class='text-danger small d-block mt-1'>" + j + "</span>");
+                    }
                 });
             }
         }
@@ -967,18 +967,20 @@ $("#register-form").on('submit', function(e){
     $this = $(this);
     var errorMap = ['<?= __('store.invalid_number') ?>','<?= __('store.invalid_country_code') ?>','<?= __('store.too_short') ?>','<?= __('store.too_long') ?>','<?= __('store.invalid_number') ?>'];
     var is_valid = false, errorInnerHTML = '';
-    if ($("#phoneregister").val().trim()) {
-        if (tel_inputre.isValidNumber()) {
+    var phoneVal = $("#phoneregister").val().trim();
+    if (phoneVal) {
+        var dialCode = (tel_inputre.getSelectedCountryData && tel_inputre.getSelectedCountryData().dialCode) ? tel_inputre.getSelectedCountryData().dialCode : '91';
+        if (typeof tel_inputre.isValidNumber === 'function' && !tel_inputre.isValidNumber() && phoneVal.length < 7) {
+            errorInnerHTML = errorMap[tel_inputre.getValidationError()] || 'Invalid phone number';
+        } else {
             is_valid = true;
-            tel_inputre.setNumber($("#phoneregister").val().trim());
-            $("#register-form").find('input[name="PhoneNumberInput"]').val("+" + tel_inputre.getSelectedCountryData().dialCode + ' ' + $("#phoneregister").val().trim());
-        } else { errorInnerHTML = errorMap[tel_inputre.getValidationError()]; }
+            $("#register-form").find('input[name="PhoneNumberInput"]').val("+" + dialCode + ' ' + phoneVal);
+        }
     } else { errorInnerHTML = '<?= __('store.mobile_number_is_required') ?>'; }
-    $("#phoneregister").parents(".form-group").removeClass("has-error");
+    $("#phoneregister").closest(".col-md-6, .form-group").removeClass("has-error");
     $("#register-form .text-danger").remove();
     if(!is_valid){
-        $("#phoneregister").parents(".form-group").addClass("has-error");
-        $("#phoneregister").parents(".form-group").find('> div').after("<span class='text-danger'>" + errorInnerHTML + "</span>");
+        $("#phoneregister").closest(".col-md-6, .form-group").addClass("has-error").append("<span class='text-danger small d-block mt-1'>" + (errorInnerHTML || 'Invalid phone number') + "</span>");
         return false;
     }
     $.ajax({
@@ -996,7 +998,11 @@ $("#register-form").on('submit', function(e){
                 $.each(result['errors'], function(i,j){
                     if(i=='captch_response' && typeof gcaptch['client_register'] != 'undefined') grecaptcha.reset(gcaptch['client_register']);
                     $ele = $this.find('[name="' + i + '"]');
-                    if($ele.length){ $ele.parents(".form-group").addClass("has-error"); $ele.after("<span class='text-danger'>" + j + "</span>"); }
+                    if($ele.length){
+                        var $wrap = $ele.closest('.col-md-6, .mb-3, .form-group');
+                        $wrap.addClass("has-error");
+                        $wrap.append("<span class='text-danger small d-block mt-1'>" + j + "</span>");
+                    }
                 });
             }
         }
