@@ -268,6 +268,24 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                                         autoPlaceholder: "aggressive"
                                     });
                                 </script>
+                                <div class="row g-3 mt-1 mb-3">
+                                    <div class="col-12">
+                                        <label class="s26-form-label"><?= __('store.address') ?? 'Address' ?></label>
+                                        <input type="text" name="address" class="s26-form-control" placeholder="<?= __('store.address') ?? 'Full street address' ?>">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="s26-form-label"><?= __('store.city') ?? 'City' ?></label>
+                                        <input type="text" name="city" class="s26-form-control" placeholder="<?= __('store.city') ?? 'City' ?>">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="s26-form-label"><?= __('store.state') ?? 'State' ?></label>
+                                        <input type="text" name="state" class="s26-form-control" placeholder="<?= __('store.state') ?? 'State' ?>">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="s26-form-label"><?= __('store.postal_code') ?? 'PIN / Postal Code' ?></label>
+                                        <input type="text" name="zip_code" class="s26-form-control" placeholder="<?= __('store.postal_code') ?? 'PIN Code' ?>">
+                                    </div>
+                                </div>
                                 <div class="row g-3 mb-3">
                                     <div class="col-md-6">
                                         <label class="s26-form-label"><?= __('store.password') ?></label>

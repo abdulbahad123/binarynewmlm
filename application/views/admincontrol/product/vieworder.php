@@ -293,16 +293,28 @@
                             </div>
                             <div class="flex-grow-1">
                                 <small class="text-muted"><?= __('admin.location') ?></small>
+                                <?php
+                                    $locCity    = !empty($order['client_city']) ? $order['client_city'] : ($shipping['city'] ?? '');
+                                    $locState   = !empty($order['client_state']) ? $order['client_state'] : ($shipping['state_name'] ?? '');
+                                    $locCountry = !empty($order['client_country']) ? $order['client_country'] : ($shipping['country_name'] ?? '');
+                                    $locZip     = !empty($order['client_zipcode']) ? $order['client_zipcode'] : ($shipping['zip_code'] ?? '');
+                                    $locAddr    = !empty($order['address']) ? $order['address'] : ($shipping['address'] ?? '');
+                                    $line1 = implode(', ', array_filter([$locCity, $locState]));
+                                    $line2 = implode(' - ', array_filter([$locCountry, $locZip]));
+                                ?>
                                 <div class="fw-semibold">
-                                    <?php echo $order['client_city'];?>, <?php echo $order['client_state'];?><br>
-                                    <?php echo $order['client_country'];?> - <?php echo $order['client_zipcode'];?>
+                                    <?php if ($line1 !== '' || $line2 !== ''): ?>
+                                        <?= htmlspecialchars($line1) ?><?= ($line1 !== '' && $line2 !== '') ? '<br>' : '' ?><?= htmlspecialchars($line2) ?>
+                                    <?php else: ?>
+                                        <span class="text-muted">Not provided</span>
+                                    <?php endif; ?>
                                 </div>
-                                <?php if($order['allow_shipping'] != 0 && !empty($order['address'])) { ?>
+                                <?php if (!empty($locAddr)): ?>
                                     <div class="mt-1">
                                         <small class="text-muted"><?= __('admin.address') ?>:</small>
-                                        <div class="text-muted small"><?php echo $order['address'];?></div>
+                                        <div class="text-muted small"><?= htmlspecialchars($locAddr) ?></div>
                                     </div>
-                                <?php } ?>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
