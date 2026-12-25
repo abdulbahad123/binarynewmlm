@@ -2006,6 +2006,17 @@ public function ajax_login(){
 	        $uncompletedData = $this->Product_model->getByField('uncompleted_payment','id',$this->session->userdata('uncompleted_id'));
 	        $content = explode(' || ',$uncompletedData['content']);
 	        $order = unserialize($content[0]);
+
+	        $this->load->model('Mlm_rules_model');
+	        $mlmRules = $this->Mlm_rules_model->getSettings();
+	        if (!empty($mlmRules['enabled']) && !empty($mlmRules['enforce_min_purchase_checkout']) && (float)$mlmRules['min_purchase_amount'] > 0) {
+	            if ((float)($order['total'] ?? 0) < (float)$mlmRules['min_purchase_amount']) {
+	                $json['errors']['payment_proof'] = 'Minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . '. Please add more items to complete your order.';
+	                echo json_encode($json);
+	                die();
+	            }
+	        }
+
 	        $order['comment'] = json_encode($post['comment']);
 	        $products = unserialize($content[1]);
 
@@ -2125,6 +2136,17 @@ public function ajax_login(){
 			$content = explode(' || ',$uncompletedData['content']);
 			$order = unserialize($content[0]);
 			$products = unserialize($content[1]);
+
+			$this->load->model('Mlm_rules_model');
+			$mlmRules = $this->Mlm_rules_model->getSettings();
+			if (!empty($mlmRules['enabled']) && !empty($mlmRules['enforce_min_purchase_checkout']) && (float)$mlmRules['min_purchase_amount'] > 0) {
+				if ((float)($order['total'] ?? 0) < (float)$mlmRules['min_purchase_amount']) {
+					echo json_encode([
+						'warning' => 'Minimum purchase amount is ' . c_format((float)$mlmRules['min_purchase_amount']) . '. Your order cannot be completed below the minimum amount.'
+					]);
+					die();
+				}
+			}
 
 			$file = isset($_FILES['payment_proof']) ? $_FILES['payment_proof'] : false;
 			

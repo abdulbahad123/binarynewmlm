@@ -506,8 +506,15 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
 
                             <div class="warning-div mt-3"></div>
 
+                            <?php $belowMinPurchase = ($minPurchaseReq > 0 && $currentGrandTotal < $minPurchaseReq); ?>
                             <div class="mt-4">
-                                <button type="button" class="s26-btn-primary s26-btn--lg w-100 justify-content-center confirm-order">
+                                <?php if ($belowMinPurchase): ?>
+                                    <div class="alert alert-danger small mb-3">
+                                        <i class="fas fa-ban me-1"></i>
+                                        Order total (<strong><?= c_format($currentGrandTotal) ?></strong>) is below the minimum required purchase of <strong><?= c_format($minPurchaseReq) ?></strong>.
+                                    </div>
+                                <?php endif; ?>
+                                <button type="button" class="s26-btn-primary s26-btn--lg w-100 justify-content-center confirm-order" <?= $belowMinPurchase ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : '' ?>>
                                     <i class="fas fa-lock me-2"></i>
                                     <?= __('store.confirm_and_pay') ?? 'Confirm & Pay' ?>
                                 </button>
