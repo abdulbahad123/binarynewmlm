@@ -408,6 +408,16 @@
                         <h6 class="fw-bold text-primary mb-2">
                             <i class="bi bi-file-earmark-check me-1"></i><?= __('store.payment_proof') ?>
                         </h6>
+                        <?php
+                            $proofExt = strtolower(pathinfo((string)$orderProof->proof, PATHINFO_EXTENSION));
+                            if (in_array($proofExt, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)):
+                        ?>
+                            <div class="mb-2">
+                                <a href="<?= $orderProof->downloadLink ?>" target="_blank">
+                                    <img src="<?= $orderProof->downloadLink ?>" alt="Payment Proof" class="img-fluid rounded border shadow-sm" style="max-height:220px;">
+                                </a>
+                            </div>
+                        <?php endif; ?>
                         <a href="<?= $orderProof->downloadLink ?>" target='_blank' class="btn btn-outline-primary btn-sm">
                             <i class="bi bi-download me-1"></i><?= __('store.download') ?>
                         </a>

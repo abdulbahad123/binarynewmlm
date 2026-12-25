@@ -242,13 +242,25 @@
 			$uOrderCnt = (int)($uOrderStats['cnt'] ?? 0);
 			$uApprovedTotal = (float)($uOrderStats['approved_total'] ?? 0);
 			$uLatestOrderId = (int)($uOrderStats['latest_id'] ?? 0);
+			$uProofFile = '';
+			if ($uLatestOrderId > 0) {
+				$uProofRow = $CI_u->db->query("SELECT proof FROM payment_proof WHERE order_id = ? ORDER BY id DESC LIMIT 1", [$uLatestOrderId])->row_array();
+				$uProofFile = (string)($uProofRow['proof'] ?? '');
+			}
 		?>
 		<div class="pt-1 mt-1 border-top small text-muted">
 			<div>Purchase: <strong class="text-dark"><?= c_format($uApprovedTotal) ?></strong> (<?= $uOrderCnt ?>)</div>
 			<?php if ($uLatestOrderId > 0): ?>
-				<a href="<?= base_url('admincontrol/vieworder/' . $uLatestOrderId) ?>" class="text-primary text-decoration-none" target="_blank">
-					<i class="fa fa-shopping-bag me-1"></i>View Order #<?= $uLatestOrderId ?>
-				</a>
+				<div class="d-flex justify-content-center gap-2 flex-wrap mt-1">
+					<a href="<?= base_url('admincontrol/vieworder/' . $uLatestOrderId) ?>" class="text-primary text-decoration-none" target="_blank">
+						<i class="fa fa-shopping-bag me-1"></i>Order #<?= $uLatestOrderId ?>
+					</a>
+					<?php if ($uProofFile !== ''): ?>
+						<a href="<?= base_url('assets/user_upload/' . $uProofFile) ?>" class="text-success text-decoration-none fw-semibold" target="_blank">
+							<i class="fa fa-image me-1"></i>View Proof
+						</a>
+					<?php endif; ?>
+				</div>
 			<?php endif; ?>
 		</div>
 		</div>

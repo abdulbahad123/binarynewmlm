@@ -103,7 +103,7 @@ class Mlm_rules_model extends CI_Model {
         $defaults = [
             'enabled'                           => 1,
             'min_purchase_amount'               => 1000,
-            'enforce_min_purchase_checkout'     => 0,
+            'enforce_min_purchase_checkout'     => 1,
             'activate_member_on_order_approval' => 1,
             'direct_referral_target'            => 5,
             'direct_referral_bonus'             => 500,
