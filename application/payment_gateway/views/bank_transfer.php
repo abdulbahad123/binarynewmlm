@@ -3,76 +3,110 @@
 		$bank_names = [];
 		if(isset($settingData['bank_names']) && !empty($settingData['bank_names'])){
 			$bank_names = (array)json_decode($settingData['bank_names'],1);
-		} 
+		}
+		$CI =& get_instance();
+		$CI->load->model('Mlm_rules_model');
+		$mlmRules = $CI->Mlm_rules_model->getSettings();
+		$upiId = trim((string)($mlmRules['upi_id'] ?? 'nooryak@upi'));
+		$upiName = trim((string)($mlmRules['upi_name'] ?? 'Nooryak Network'));
+		$upiUri = 'upi://pay?pa=' . rawurlencode($upiId) . '&pn=' . rawurlencode($upiName) . '&cu=INR';
 	?>
 
-	<div class="card border-0 shadow-sm mt-3">
-		<div class="card-header bg-light border-bottom py-3">
-			<h6 class="mb-0 fw-semibold">
-				<i class="fas fa-university me-2 text-primary"></i><?= __('user.bank_transfer_payment') ?? 'Bank Transfer Payment' ?>
+	<div class="card border-0 shadow-sm mt-3" style="border-radius:16px;overflow:hidden;">
+		<div class="card-header border-bottom py-3" style="background:linear-gradient(135deg,#eef2ff,#f8fafc);">
+			<h6 class="mb-0 fw-bold text-dark">
+				<i class="fas fa-qrcode me-2 text-primary"></i>Scan UPI QR Code &amp; Upload Payment Screenshot
 			</h6>
 		</div>
 		<div class="card-body p-4">
 
-			<!-- Bank Selection -->
-			<div class="mb-3">
-				<label class="form-label fw-semibold small"><i class="fas fa-building me-1 text-muted"></i><?= __('user.choose_bank') ?? 'Choose Bank' ?></label>
-				<select name="bank_method" class="form-select">
-					<option value="0"><?= (isset($bank_names[0]) && !empty($bank_names[0])) ? $bank_names[0] : substr($settingData['bank_details'],0,50)."..." ?></option>
-					<?php
-						if(isset($settingData['additional_bank_details'])){
-							$additional_bank_details = (array)json_decode($settingData['additional_bank_details'],1);
-							foreach ($additional_bank_details as $key => $value) {
-								$Bname = (isset($bank_names[$key+1]) && !empty($bank_names[$key+1])) ? $bank_names[$key+1] : substr($value,0,50)."...";
-								echo '<option value="'. ($key+1) .'">'. $Bname .'</option>';
-							}
-						}
-					?>
-				</select>
-			</div>
+			<!-- UPI QR Code + Copy UPI ID Card -->
+			<div class="row g-4 align-items-center mb-4 p-3 rounded-3" style="background:#f8fafc;border:1px solid #e2e8f0;">
+				<div class="col-md-5 text-center">
+					<div class="d-inline-block p-3 bg-white rounded-3 shadow-sm border">
+						<div id="upi-qr-box" style="width:170px;height:170px;margin:0 auto;"></div>
+					</div>
+					<div class="small text-muted mt-2 fw-medium">Scan with GPay, PhonePe, Paytm or any UPI app</div>
+				</div>
+				<div class="col-md-7">
+					<span class="badge bg-primary bg-opacity-10 text-primary mb-2 px-3 py-2 rounded-pill">
+						<i class="fas fa-shield-alt me-1"></i>Instant UPI Payment
+					</span>
+					<h6 class="fw-bold mb-1"><?= htmlspecialchars($upiName) ?></h6>
+					<p class="small text-muted mb-3">Scan the QR code or copy the UPI ID below to complete payment, then upload your payment screenshot.</p>
 
-			<!-- Bank Details -->
-			<div class="checkout-bank-details mb-3">
-				<?php $Bname = (isset($bank_names[0]) && !empty($bank_names[0])) ? $bank_names[0]."\r\n" : ""; ?>
-				<div class="bank-details-card">
-					<div class="border rounded p-3" style="background:rgba(13,110,253,.07);">
-						<div class="mb-1">
-							<i class="fas fa-info-circle me-1 text-info"></i>
-							<small class="fw-semibold"><?= __('user.bank_account_details') ?? 'Bank Account Details' ?></small>
-						</div>
-						<pre class="mb-0 small text-muted" style="white-space:pre-wrap;word-break:break-word;font-family:inherit;"><?= htmlspecialchars($Bname.$settingData['bank_details']) ?></pre>
+					<label class="form-label small fw-semibold text-uppercase text-muted mb-1">UPI ID</label>
+					<div class="input-group mb-2">
+						<input type="text" id="upi-id-input" class="form-control fw-semibold bg-white" value="<?= htmlspecialchars($upiId) ?>" readonly>
+						<button type="button" id="btn-copy-upi" class="btn btn-primary px-3" onclick="copyUpiId()">
+							<i class="fas fa-copy me-1"></i>Copy UPI ID
+						</button>
+					</div>
+					<div id="upi-copy-feedback" class="small text-success fw-semibold d-none">
+						<i class="fas fa-check-circle me-1"></i>UPI ID copied to clipboard!
 					</div>
 				</div>
-				<?php
-					if(isset($settingData['additional_bank_details'])){
-						$additional_bank_details = (array)json_decode($settingData['additional_bank_details'],1);
-						foreach ($additional_bank_details as $key => $value) {
-							$Bname2 = (isset($bank_names[$key+1]) && !empty($bank_names[$key+1])) ? $bank_names[$key+1]."\r\n" : "";
-							$displayVal = $Bname2.$value;
-							echo '<div class="bank-details-card d-none">
-								<div class="border rounded p-3" style="background:rgba(13,110,253,.07);">
-									<div class="mb-1">
-										<i class="fas fa-info-circle me-1 text-info"></i>
-										<small class="fw-semibold">'. (__('user.bank_account_details') ?? 'Bank Account Details') .'</small>
-									</div>
-									<pre class="mb-0 small text-muted" style="white-space:pre-wrap;word-break:break-word;font-family:inherit;">'. htmlspecialchars($displayVal) .'</pre>
-								</div>
-							</div>';
-						}
-					}
-				?>
 			</div>
+
+			<!-- Optional Bank Account Details -->
+			<?php if (!empty($settingData['bank_details'])): ?>
+			<div class="mb-3">
+				<a class="small fw-semibold text-decoration-none" data-bs-toggle="collapse" href="#bankDetailsCollapse" role="button" aria-expanded="false">
+					<i class="fas fa-university me-1"></i>Or view Bank Transfer Details
+				</a>
+				<div class="collapse mt-2" id="bankDetailsCollapse">
+					<div class="mb-2">
+						<select name="bank_method" class="form-select form-select-sm">
+							<option value="0"><?= (isset($bank_names[0]) && !empty($bank_names[0])) ? $bank_names[0] : substr($settingData['bank_details'],0,50)."..." ?></option>
+							<?php
+								if(isset($settingData['additional_bank_details'])){
+									$additional_bank_details = (array)json_decode($settingData['additional_bank_details'],1);
+									foreach ($additional_bank_details as $key => $value) {
+										$Bname = (isset($bank_names[$key+1]) && !empty($bank_names[$key+1])) ? $bank_names[$key+1] : substr($value,0,50)."...";
+										echo '<option value="'. ($key+1) .'">'. $Bname .'</option>';
+									}
+								}
+							?>
+						</select>
+					</div>
+					<div class="checkout-bank-details">
+						<?php $Bname = (isset($bank_names[0]) && !empty($bank_names[0])) ? $bank_names[0]."\r\n" : ""; ?>
+						<div class="bank-details-card">
+							<div class="border rounded p-3" style="background:rgba(13,110,253,.05);">
+								<pre class="mb-0 small text-muted" style="white-space:pre-wrap;word-break:break-word;font-family:inherit;"><?= htmlspecialchars($Bname.$settingData['bank_details']) ?></pre>
+							</div>
+						</div>
+						<?php
+							if(isset($settingData['additional_bank_details'])){
+								$additional_bank_details = (array)json_decode($settingData['additional_bank_details'],1);
+								foreach ($additional_bank_details as $key => $value) {
+									$Bname2 = (isset($bank_names[$key+1]) && !empty($bank_names[$key+1])) ? $bank_names[$key+1]."\r\n" : "";
+									$displayVal = $Bname2.$value;
+									echo '<div class="bank-details-card d-none">
+										<div class="border rounded p-3" style="background:rgba(13,110,253,.05);">
+											<pre class="mb-0 small text-muted" style="white-space:pre-wrap;word-break:break-word;font-family:inherit;">'. htmlspecialchars($displayVal) .'</pre>
+										</div>
+									</div>';
+								}
+							}
+						?>
+					</div>
+				</div>
+			</div>
+			<?php else: ?>
+			<input type="hidden" name="bank_method" value="0">
+			<?php endif; ?>
 
 			<!-- Payment Proof -->
 			<?php if($settingData['proof'] == 1 || $settingData['proof'] == 2){ ?>
-			<div class="mb-3">
-				<label class="form-label fw-semibold small">
-					<i class="fas fa-upload me-1 text-muted"></i><?= __('user.payment_proof') ?>
+			<div class="mb-3 p-3 rounded-3" style="background:#fff;border:1.5px dashed #cbd5e1;">
+				<label class="form-label fw-semibold small mb-2">
+					<i class="fas fa-image me-1 text-primary"></i>Upload Payment Screenshot (JPG, PNG, WEBP only)
 					<?php if($settingData['proof'] == 2){ ?><span class="text-danger ms-1">*</span><?php } ?>
 				</label>
-				<input type="file" name="payment_proof" class="form-control" <?= ($settingData['proof'] == 2) ? 'required' : '' ?>>
-				<div class="form-text small text-muted">
-					<i class="fas fa-info-circle me-1"></i><?= __('user.upload_payment_receipt') ?? 'Upload your payment receipt or screenshot.' ?>
+				<input type="file" name="payment_proof" id="payment-proof-input" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,image/*" <?= ($settingData['proof'] == 2) ? 'required' : '' ?>>
+				<div class="form-text small text-muted mt-1">
+					<i class="fas fa-lock me-1"></i>Only image screenshots (JPG, JPEG, PNG, WEBP, GIF) are allowed. Script/PHP files are strictly blocked.
 				</div>
 			</div>
 			<?php } ?>
@@ -82,18 +116,63 @@
 
 			<!-- Actions -->
 			<div class="d-flex gap-2">
-				<button type="button" class="btn btn-outline-secondary" onclick='backCheckout()'>
+				<button type="button" class="btn btn-outline-secondary px-4" onclick='backCheckout()'>
 					<i class="fas fa-arrow-left me-1"></i><?= __('user.back') ?>
 				</button>
-				<button id="button-confirm" class="btn btn-primary flex-grow-1">
-					<i class="fas fa-check me-1"></i><?= __('user.confirm') ?>
+				<button id="button-confirm" class="btn btn-primary flex-grow-1 py-2 fw-semibold">
+					<i class="fas fa-check-circle me-1"></i><?= __('user.confirm') ?> &amp; Submit Proof
 				</button>
 			</div>
 
 		</div>
 	</div>
 
+	<script src="<?= base_url('assets/plugins/qrcode.min.js') ?>"></script>
 	<script type="text/javascript">
+		(function() {
+			var qrEl = document.getElementById('upi-qr-box');
+			if (qrEl && typeof QRCode !== 'undefined') {
+				qrEl.innerHTML = '';
+				new QRCode(qrEl, {
+					text: <?= json_encode($upiUri) ?>,
+					width: 170,
+					height: 170,
+					colorDark: "#0f172a",
+					colorLight: "#ffffff",
+					correctLevel: QRCode.CorrectLevel.M
+				});
+			}
+		})();
+
+		function copyUpiId() {
+			var input = document.getElementById('upi-id-input');
+			if (!input) return;
+			var val = input.value;
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(val);
+			} else {
+				input.select();
+				document.execCommand('copy');
+			}
+			var fb = document.getElementById('upi-copy-feedback');
+			if (fb) {
+				fb.classList.remove('d-none');
+				setTimeout(function(){ fb.classList.add('d-none'); }, 2500);
+			}
+		}
+
+		$('#payment-proof-input').on('change', function() {
+			var file = this.files && this.files[0];
+			$('#bank-store-error').html('');
+			if (!file) return;
+			var ext = (file.name.split('.').pop() || '').toLowerCase();
+			var allowed = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+			if (allowed.indexOf(ext) === -1) {
+				this.value = '';
+				showBankStoreError('Invalid file format. Only image screenshots (JPG, JPEG, PNG, WEBP, GIF) are allowed.');
+			}
+		});
+
 		$("select[name=bank_method]").change(function(){
 			var val = $(this).val();
 			$('.checkout-bank-details .bank-details-card').addClass('d-none');

@@ -2063,12 +2063,19 @@ public function ajax_login(){
 		foreach (glob(APPPATH."/payment_gateway/controllers/*.php") as $file)
 			$files[] = $file;
 
+		$this->load->model('Mlm_rules_model');
+		$mlmRules = $this->Mlm_rules_model->getSettings();
+		$upiOnlyCheckout = !empty($mlmRules['enabled']) && !empty($mlmRules['upi_only_checkout']);
+
 		$allPaymentGateways = array_unique($files);
 		$activePaymentGateways = [];
 		$defaultPaymntGateway = [];
 		foreach($allPaymentGateways as $key => $filename){
 			$paymentGateway = basename($filename,".php");
 			if ($paymentGateway === 'repurchase_wallet') {
+				continue;
+			}
+			if ($upiOnlyCheckout && $paymentGateway !== 'bank_transfer') {
 				continue;
 			}
 
@@ -2081,7 +2088,7 @@ public function ajax_login(){
 
 				$activePaymentGateways[$paymentGateway] = $this->Product_model->getSettings('payment_gateway_'.$paymentGateway);
 				
-				$activePaymentGateways[$paymentGateway]['title'] = $object->title;
+				$activePaymentGateways[$paymentGateway]['title'] = ($upiOnlyCheckout && $paymentGateway === 'bank_transfer') ? 'UPI / QR & Bank Transfer' : $object->title;
 				$activePaymentGateways[$paymentGateway]['icon'] = resolve_payment_gateway_icon_path($object->icon ?? '');
 				$activePaymentGateways[$paymentGateway]['name']  = $paymentGateway;
 				
@@ -2095,7 +2102,7 @@ public function ajax_login(){
 		}
 		$loggedUser = $this->Cart->is_logged();
 		$repurchaseSettings = $this->Product_model->getSettings('repurchase');
-		if (!empty($loggedUser) && (int)($repurchaseSettings['repurchase_status'] ?? 0) === 1) {
+		if (!$upiOnlyCheckout && !empty($loggedUser) && (int)($repurchaseSettings['repurchase_status'] ?? 0) === 1) {
 			$uRow = $this->db->select('repurchase_balance')->where('id', (int)$loggedUser['id'])->get('users')->row_array();
 			$repBal = (float)($uRow['repurchase_balance'] ?? 0);
 			$activePaymentGateways['repurchase_wallet'] = [
@@ -2129,26 +2136,27 @@ public function ajax_login(){
 
 			$file = isset($_FILES['payment_proof']) ? $_FILES['payment_proof'] : false;
 			
-			// Validate proof upload only when gateway is bank_transfer and proof=2 (Required)
-		if ($paymentGateway == 'bank_transfer') {
-			$gwSettings  = $this->Product_model->getSettings('payment_gateway_bank_transfer');
-			$proofStatus = (int)($gwSettings['proof'] ?? 0);
-			if ($proofStatus == 2 && (!$file || empty($file['name']))) {
-				$json['errors']['payment_proof'] = __('store.payment_proof_can_not_be_blank');
+			// Validate proof upload when gateway is bank_transfer and proof=2 (Required)
+			if ($paymentGateway == 'bank_transfer') {
+				$gwSettings  = $this->Product_model->getSettings('payment_gateway_bank_transfer');
+				$proofStatus = (int)($gwSettings['proof'] ?? 0);
+				if ($proofStatus == 2 && (!$file || empty($file['name']))) {
+					$json['errors']['payment_proof'] = __('store.payment_proof_can_not_be_blank');
+				}
 			}
-		} 
-			else if($file)
-			{
-				$extension = pathinfo($file["name"], PATHINFO_EXTENSION);
-				$allow_ext = ['pdf', 'doc', 'docs', 'jpg', 'jpeg', 'png'];
-				if(in_array(strtolower($extension), $allow_ext)){
-					$name = 'pp-'.time().$file['name'];
-					move_uploaded_file($file['tmp_name'], FCPATH.'/assets/user_upload/'.$name);
 
-					$uncompleted['content'] = serialize($order).' || '.serialize($products).' || '.serialize($name);
-					$this->db->update('uncompleted_payment',$uncompleted,array('id' => $this->session->userdata('uncompleted_id')));
+			if ($file && !empty($file['name'])) {
+				$extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+				$allow_ext = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+				$isRealImage = !empty($file['tmp_name']) && @getimagesize($file['tmp_name']) !== false;
+				if (in_array($extension, $allow_ext, true) && $isRealImage) {
+					$name = 'pp-' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $extension;
+					move_uploaded_file($file['tmp_name'], FCPATH . '/assets/user_upload/' . $name);
+
+					$uncompleted['content'] = serialize($order) . ' || ' . serialize($products) . ' || ' . serialize($name);
+					$this->db->update('uncompleted_payment', $uncompleted, array('id' => $this->session->userdata('uncompleted_id')));
 				} else {
-					$json['errors']['payment_proof'] = 'Allow only pdf | doc | docs | jpg | jpeg | png';
+					$json['errors']['payment_proof'] = 'Only image screenshots (JPG, JPEG, PNG, WEBP, GIF) are allowed.';
 				}
 			}
 

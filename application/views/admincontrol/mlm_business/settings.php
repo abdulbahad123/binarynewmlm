@@ -84,6 +84,25 @@
 							<input type="number" min="1" max="28" name="monthly_payout_day" class="form-control" value="<?= (int)$rules['monthly_payout_day'] ?>" required>
 							<small class="text-muted">Default is 5 (5th of every month). Cron URL: <code><?= base_url('cronJob/monthly_payout') ?></code></small>
 						</div>
+
+						<div class="col-12 mt-2"><hr><h6 class="text-primary">UPI / QR Checkout Payment Settings</h6></div>
+
+						<div class="col-md-4 mb-3 d-flex align-items-center">
+							<div class="custom-control custom-switch mt-3">
+								<input type="checkbox" class="custom-control-input" id="upi_only_checkout" name="upi_only_checkout" value="1" <?= !empty($rules['upi_only_checkout']) ? 'checked' : '' ?>>
+								<label class="custom-control-label" for="upi_only_checkout">Show Only UPI / QR &amp; Bank Transfer on Checkout</label>
+							</div>
+						</div>
+
+						<div class="col-md-4 mb-3">
+							<label class="form-label">UPI ID (for QR &amp; Copy)</label>
+							<input type="text" name="upi_id" class="form-control" value="<?= htmlspecialchars($rules['upi_id'] ?? 'nooryak@upi') ?>" placeholder="e.g. yourname@upi">
+						</div>
+
+						<div class="col-md-4 mb-3">
+							<label class="form-label">UPI Payee Name</label>
+							<input type="text" name="upi_name" class="form-control" value="<?= htmlspecialchars($rules['upi_name'] ?? 'Nooryak Network') ?>" placeholder="e.g. Nooryak Network">
+						</div>
 					</div>
 
 					<hr>

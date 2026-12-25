@@ -108,6 +108,9 @@ class Mlm_rules_model extends CI_Model {
             'monthly_payout_enabled'            => 1,
             'monthly_payout_day'                => 5,
             'rank_system_enabled'               => 1,
+            'upi_only_checkout'                 => 1,
+            'upi_id'                            => 'nooryak@upi',
+            'upi_name'                          => 'Nooryak Network',
         ];
 
         $row = $this->db->get_where('setting', [
@@ -141,6 +144,9 @@ class Mlm_rules_model extends CI_Model {
             'monthly_payout_enabled'            => !empty($post['monthly_payout_enabled']) ? 1 : 0,
             'monthly_payout_day'                => min(28, max(1, (int)($post['monthly_payout_day'] ?? $current['monthly_payout_day']))),
             'rank_system_enabled'               => !empty($post['rank_system_enabled']) ? 1 : 0,
+            'upi_only_checkout'                 => !empty($post['upi_only_checkout']) ? 1 : 0,
+            'upi_id'                            => trim((string)($post['upi_id'] ?? $current['upi_id'])),
+            'upi_name'                          => trim((string)($post['upi_name'] ?? $current['upi_name'])),
         ];
 
         $exists = $this->db->get_where('setting', [
