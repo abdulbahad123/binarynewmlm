@@ -528,12 +528,61 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
 
         <!-- ═══════════════ CONFIRM STEP (hidden by default) ═══════════════ -->
         <div class="confirm-checkout" style="display:none;">
-            <div class="s26-checkout-card checkout-setp confirm-step mt-4">
-                <div class="s26-checkout-card__header">
-                    <i class="fas fa-check-double" style="color:var(--s26-success)"></i>
-                    <h3><?= __('store.complete_your_order') ?? 'Complete Your Order' ?></h3>
+            <div class="row g-4 align-items-start mt-2">
+                <!-- Left Column: Product & Order Summary -->
+                <div class="col-lg-5">
+                    <div class="s26-checkout-card checkout-setp">
+                        <div class="s26-checkout-card__header">
+                            <i class="fas fa-shopping-bag text-primary"></i>
+                            <h3><?= __('store.order_summary') ?? 'Order Summary' ?></h3>
+                        </div>
+                        <div class="s26-checkout-card__body">
+                            <?php if (!empty($products)): ?>
+                                <div class="d-flex flex-column gap-3 mb-3">
+                                    <?php foreach ($products as $prod): ?>
+                                        <div class="d-flex align-items-center gap-3 pb-3 border-bottom">
+                                            <?php
+                                                $pImg = !empty($prod['product_featured_image'])
+                                                    ? base_url('assets/images/product/upload/thumb/' . $prod['product_featured_image'])
+                                                    : base_url('assets/images/no_product_image.png');
+                                            ?>
+                                            <img src="<?= $pImg ?>" alt="<?= htmlspecialchars($prod['product_name'] ?? '') ?>" class="rounded-2 border" style="width:56px;height:56px;object-fit:cover;flex-shrink:0;">
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="fw-semibold text-dark text-truncate"><?= htmlspecialchars($prod['product_name'] ?? '') ?></div>
+                                                <small class="text-muted">Qty: <?= (int)($prod['quantity'] ?? 1) ?> &times; <?= c_format($prod['product_price'] ?? 0) ?></small>
+                                            </div>
+                                            <div class="fw-bold text-dark text-nowrap"><?= c_format($prod['total'] ?? 0) ?></div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if (!empty($totals)): ?>
+                                <div class="d-flex flex-column gap-2">
+                                    <?php foreach ($totals as $tKey => $tVal):
+                                        $isGrand = ($tKey === 'total');
+                                    ?>
+                                        <div class="d-flex justify-content-between align-items-center <?= $isGrand ? 'pt-2 mt-1 border-top fw-bold fs-5 text-primary' : 'small text-muted' ?>">
+                                            <span><?= htmlspecialchars($tVal['title'] ?? ucfirst($tKey)) ?></span>
+                                            <span><?= c_format($tVal['amount'] ?? 0) ?></span>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                 </div>
-                <div class="s26-checkout-card__body" id="checkout-confirm">
+
+                <!-- Right Column: Payment Gateway & Proof Upload -->
+                <div class="col-lg-7">
+                    <div class="s26-checkout-card checkout-setp confirm-step">
+                        <div class="s26-checkout-card__header">
+                            <i class="fas fa-qrcode text-primary"></i>
+                            <h3><?= __('store.complete_your_order') ?? 'Complete Payment' ?></h3>
+                        </div>
+                        <div class="s26-checkout-card__body" id="checkout-confirm">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

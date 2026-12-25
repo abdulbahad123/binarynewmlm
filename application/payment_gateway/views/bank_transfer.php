@@ -10,6 +10,9 @@
 		$upiId = trim((string)($mlmRules['upi_id'] ?? 'nooryak@upi'));
 		$upiName = trim((string)($mlmRules['upi_name'] ?? 'Nooryak Network'));
 		$upiUri = 'upi://pay?pa=' . rawurlencode($upiId) . '&pn=' . rawurlencode($upiName) . '&cu=INR';
+		$upiOnlyMode = !empty($mlmRules['enabled']) && !empty($mlmRules['upi_only_checkout']);
+		$showProofUpload = ($settingData['proof'] == 1 || $settingData['proof'] == 2 || $upiOnlyMode);
+		$requireProofUpload = ($settingData['proof'] == 2 || $upiOnlyMode);
 	?>
 
 	<div class="card border-0 shadow-sm mt-3" style="border-radius:16px;overflow:hidden;">
@@ -98,13 +101,13 @@
 			<?php endif; ?>
 
 			<!-- Payment Proof -->
-			<?php if($settingData['proof'] == 1 || $settingData['proof'] == 2){ ?>
+			<?php if($showProofUpload){ ?>
 			<div class="mb-3 p-3 rounded-3" style="background:#fff;border:1.5px dashed #cbd5e1;">
 				<label class="form-label fw-semibold small mb-2">
 					<i class="fas fa-image me-1 text-primary"></i>Upload Payment Screenshot (JPG, PNG, WEBP only)
-					<?php if($settingData['proof'] == 2){ ?><span class="text-danger ms-1">*</span><?php } ?>
+					<?php if($requireProofUpload){ ?><span class="text-danger ms-1">*</span><?php } ?>
 				</label>
-				<input type="file" name="payment_proof" id="payment-proof-input" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,image/*" <?= ($settingData['proof'] == 2) ? 'required' : '' ?>>
+				<input type="file" name="payment_proof" id="payment-proof-input" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif,image/*" <?= $requireProofUpload ? 'required' : '' ?>>
 				<div class="form-text small text-muted mt-1">
 					<i class="fas fa-lock me-1"></i>Only image screenshots (JPG, JPEG, PNG, WEBP, GIF) are allowed. Script/PHP files are strictly blocked.
 				</div>
@@ -190,7 +193,7 @@
 			$this = $(this);
 			$('#bank-store-error').html('');
 
-			<?php if($settingData['proof'] == 2){ ?>
+			<?php if($requireProofUpload){ ?>
 				if($('input[name="payment_proof"]').val() == "") {
 					showBankStoreError('<?= __('user.payment_proof_required'); ?>');
 					return false;
@@ -200,7 +203,7 @@
 			var formData = new FormData();
 			formData.append('_serialize_comments', $('[name^="comment"]').serialize());
 			$('[name^="comment"]').each(function(){ formData.append($(this).attr('name'), $(this).val()); });
-			<?php if($settingData['proof']){ ?>
+			<?php if($showProofUpload){ ?>
 				formData.append('payment_proof', ($('input[type=file][name=payment_proof]')[0] ? $('input[type=file][name=payment_proof]')[0].files[0] : null));
 			<?php } ?>
 
@@ -208,7 +211,7 @@
 			url:'<?= base_url("store/payment_confirmation") ?>',
 			type:'POST',
 			dataType:'json',
-			data: $('[name^="comment"]').serialize() + (<?= $settingData['proof'] ? '1' : '0' ?> ? '&payment_proof_check=1' : ''),
+			data: $('[name^="comment"]').serialize() + (<?= $showProofUpload ? '1' : '0' ?> ? '&payment_proof_check=1' : ''),
 			beforeSend:function(){$("#button-confirm").btn("loading");},
 			complete:function(){$("#button-confirm").btn("reset");},
 				success:function(json){
@@ -249,7 +252,7 @@
 						var payFormData = new FormData();
 						payFormData.append('bank_method', $('select[name="bank_method"]').val());
 						payFormData.append('cookies_consent', (cookieData ? cookieData.cookie1 : ''));
-						<?php if($settingData['proof']){ ?>
+						<?php if($showProofUpload){ ?>
 							payFormData.append('payment_proof', ($('input[type=file][name=payment_proof]')[0] ? $('input[type=file][name=payment_proof]')[0].files[0] : null));
 						<?php } ?>
 

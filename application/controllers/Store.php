@@ -2128,11 +2128,14 @@ public function ajax_login(){
 
 			$file = isset($_FILES['payment_proof']) ? $_FILES['payment_proof'] : false;
 			
-			// Validate proof upload when gateway is bank_transfer and proof=2 (Required)
+			// Validate proof upload when gateway is bank_transfer and proof=2 (Required) or UPI-only mode
 			if ($paymentGateway == 'bank_transfer') {
 				$gwSettings  = $this->Product_model->getSettings('payment_gateway_bank_transfer');
 				$proofStatus = (int)($gwSettings['proof'] ?? 0);
-				if ($proofStatus == 2 && (!$file || empty($file['name']))) {
+				$this->load->model('Mlm_rules_model');
+				$mlmRules = $this->Mlm_rules_model->getSettings();
+				$upiOnlyCheckout = !empty($mlmRules['enabled']) && !empty($mlmRules['upi_only_checkout']);
+				if (($proofStatus == 2 || $upiOnlyCheckout) && (!$file || empty($file['name']))) {
 					$json['errors']['payment_proof'] = __('store.payment_proof_can_not_be_blank');
 				}
 			}

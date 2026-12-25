@@ -23,24 +23,6 @@
 $needs_payment = !isset($payment_mode) || $payment_mode !== 'no_payment';
 ?>
 
-<?php if ($needs_payment): ?>
-<!-- ── Payment Still Required ── -->
-<div class="s26-checkout-confirm s26-checkout-confirm--pending">
-    <div class="s26-checkout-confirm__icon s26-checkout-confirm__icon--pending">
-        <div class="s26-checkout-confirm__ring s26-checkout-confirm__ring--pending"></div>
-        <i class="fas fa-credit-card"></i>
-    </div>
-    <h2 class="s26-checkout-confirm__title"><?= __('store.almost_done') ?? 'Almost Done!' ?></h2>
-    <p class="s26-checkout-confirm__text">
-        <?= __('store.complete_payment_to_finalize') ?? 'Please complete the payment below to finalize your order.' ?>
-    </p>
-    <p class="s26-checkout-confirm__subtext text-muted" style="font-size:13px;">
-        <i class="fas fa-lock me-1" style="font-size:11px"></i>
-        <?= __('store.your_order_is_reserved') ?? 'Your order has been reserved. Complete the payment step below to confirm it.' ?>
-    </p>
-</div>
-<?php endif; ?>
-
 <?php
 /* ── Order Comment Fields (both modes, if enabled) ── */
 if (isset($order_comment_setting) && !empty($order_comment_setting['status'])): ?>
