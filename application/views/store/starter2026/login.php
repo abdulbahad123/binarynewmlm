@@ -179,12 +179,27 @@
                             }
                         </script>
 
+                        <?php
+                            $CI_ref =& get_instance();
+                            $CI_ref->load->model('Cart');
+                            $CI_ref->load->model('Mlm_rules_model');
+                            $lockedRefId = (int)$CI_ref->Cart->getReferId();
+                            $lockedRefCode = $lockedRefId > 0 ? $CI_ref->Mlm_rules_model->ensureUserReferralCode($lockedRefId) : '';
+                        ?>
                         <div class="s26-form-group">
-                            <label class="s26-form-label">Referral Code (Optional)</label>
+                            <label class="s26-form-label">Referral Code <?= $lockedRefId > 0 ? '' : '(Optional)' ?></label>
                             <div class="s26-input-wrap">
                                 <i class="fas fa-user-tag"></i>
-                                <input class="s26-form-input" name="referral_code" type="text" placeholder="Enter referral code if any">
+                                <input class="s26-form-input"
+                                       name="referral_code"
+                                       type="text"
+                                       value="<?= htmlspecialchars($lockedRefCode) ?>"
+                                       placeholder="Enter referral code if any"
+                                       <?= $lockedRefId > 0 ? 'readonly style="background:#f1f5f9;cursor:not-allowed;"' : '' ?>>
                             </div>
+                            <?php if ($lockedRefId > 0): ?>
+                                <small class="text-success d-block mt-1"><i class="fas fa-lock me-1"></i>Referral locked from invite link</small>
+                            <?php endif; ?>
                         </div>
 
                         <div class="s26-form-group">

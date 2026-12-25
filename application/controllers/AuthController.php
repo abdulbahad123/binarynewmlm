@@ -70,12 +70,23 @@ class AuthController extends MY_Controller {
 	}
 
 	public function user_register($refid = null){
-		$this->session->set_userdata(array(
-			'login_data'=> array(
-				'refid' => $refid,
-			),
-		));
-		redirect(base_url('register'));
+		$this->load->model('Mlm_rules_model');
+		$this->load->model('Cart');
+
+		$resolvedId = 0;
+		if (!empty($refid)) {
+			$resolvedId = $this->Mlm_rules_model->resolveReferralCode($refid);
+		}
+		if ($resolvedId <= 0 && $this->input->get('id')) {
+			$resolvedId = (int)$this->input->get('id');
+		}
+
+		if ($resolvedId > 0) {
+			$this->Cart->setcookieAffiliate($resolvedId);
+			$this->session->set_userdata('login_data', ['refid' => $refid]);
+		}
+
+		redirect(base_url('store'));
 	}
 
 	public function vendor_register($refid = null){

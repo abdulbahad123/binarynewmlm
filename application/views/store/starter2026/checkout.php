@@ -234,9 +234,26 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                                         <label class="s26-form-label"><?= __('store.phone_number') ?></label>
                                         <input type="text" name="phone" id="phoneregister" onkeypress="return isNumberKey(event);" class="s26-form-control">
                                     </div>
+                                    <?php
+                                        $CI_ref =& get_instance();
+                                        $CI_ref->load->model('Cart');
+                                        $CI_ref->load->model('Mlm_rules_model');
+                                        $lockedRefId = (int)$CI_ref->Cart->getReferId();
+                                        $lockedRefCode = $lockedRefId > 0 ? $CI_ref->Mlm_rules_model->ensureUserReferralCode($lockedRefId) : '';
+                                    ?>
                                     <div class="col-md-6">
-                                        <label class="s26-form-label">Referral Code (Optional)</label>
-                                        <input type="text" name="referral_code" class="s26-form-control" placeholder="Enter referral code if any">
+                                        <label class="s26-form-label">
+                                            Referral Code <?= $lockedRefId > 0 ? '' : '(Optional)' ?>
+                                        </label>
+                                        <input type="text"
+                                               name="referral_code"
+                                               class="s26-form-control"
+                                               value="<?= htmlspecialchars($lockedRefCode) ?>"
+                                               placeholder="Enter referral code if any"
+                                               <?= $lockedRefId > 0 ? 'readonly style="background:#f1f5f9;cursor:not-allowed;"' : '' ?>>
+                                        <?php if ($lockedRefId > 0): ?>
+                                            <small class="text-success d-block mt-1"><i class="fas fa-lock me-1"></i>Referral locked from invite link</small>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                                 <script type="text/javascript">

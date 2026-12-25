@@ -2789,13 +2789,15 @@ public function ajax_login(){
 
 				$this->load->model('Mlm_rules_model');
 				$resolvedRefId = (int)$this->Cart->getReferId();
-				$postedRefCode = trim((string)$this->input->post('referral_code', true));
-				if ($postedRefCode !== '') {
-					$codeUserId = $this->Mlm_rules_model->resolveReferralCode($postedRefCode);
-					if ($codeUserId <= 0) {
-						$json['errors']['referral_code'] = "Invalid referral code.";
-					} else {
-						$resolvedRefId = $codeUserId;
+				if ($resolvedRefId <= 0) {
+					$postedRefCode = trim((string)$this->input->post('referral_code', true));
+					if ($postedRefCode !== '') {
+						$codeUserId = $this->Mlm_rules_model->resolveReferralCode($postedRefCode);
+						if ($codeUserId <= 0) {
+							$json['errors']['referral_code'] = "Invalid referral code.";
+						} else {
+							$resolvedRefId = $codeUserId;
+						}
 					}
 				}
  
