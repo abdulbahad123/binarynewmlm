@@ -7,10 +7,8 @@ $vendor_active = (
 	(isset($vendor_marketstatus['marketvendorstatus']) && (int) $vendor_marketstatus['marketvendorstatus'] === 1)
 	|| !empty($vendor_storestatus['storestatus'])
 );
-$show_register_nav = ($reg_status === 1 || $reg_status === 3 || ($reg_status === 2 && $vendor_active));
-if ($initial === 'register' && !$show_register_nav) {
-	$initial = 'login';
-}
+$show_register_nav = false; // Product purchase in Store is the gateway to join
+$initial = 'login';
 $include_forgot = !isset($glass_drawer_include_forgot) || $glass_drawer_include_forgot !== false;
 
 $base = rtrim((string) base_url(), '/');
@@ -107,6 +105,12 @@ $base = rtrim((string) base_url(), '/');
 			</div>
 
 			<div class="text-center mt-4 pt-2">
+				<div class="p-3 rounded-3 mb-3" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
+					<div class="small text-white-50 mb-2">New member? Purchase a qualifying product in our Store to join &amp; activate your account after admin approval.</div>
+					<a href="<?= base_url('store') ?>" class="btn btn-sm btn-warning fw-semibold px-3">
+						<i class="bi bi-bag-check me-1"></i>Shop &amp; Join Now
+					</a>
+				</div>
 				<small class="text-white-50">
 					<i class="bi bi-shield-check me-1"></i><?= __('front.your_information_secure') ?>
 				</small>

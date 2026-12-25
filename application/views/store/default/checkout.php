@@ -104,6 +104,10 @@
                             <label class="form-label"><?= __('store.phone_number') ?></label>
                             <input type="text" name="phone" id="phoneergister" onkeypress="return isNumberKey(event);" class="form-control">
                         </div>
+                        <div class="mb-3">
+                            <label class="form-label">Referral Code (Optional)</label>
+                            <input type="text" name="referral_code" class="form-control" placeholder="Enter referral code if any">
+                        </div>
                         <script type="text/javascript">
                             var tel_inputre = intlTelInput(document.querySelector("#phoneergister"), {
                                 initialCountry: "auto",

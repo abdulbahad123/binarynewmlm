@@ -969,6 +969,10 @@ public function change_currency($currency_code = null){
 	public function mlm_business(){
 		$userdetails = $this->userdetails();
 		if(empty($userdetails)){ redirect('/login'); }
+		if(($userdetails['type'] ?? '') === 'client' || (empty($userdetails['is_mlm_active']) && (int)($userdetails['reg_approved'] ?? 0) !== 1)){
+			$this->session->set_flashdata('error', 'Your account is pending admin approval of your qualifying purchase.');
+			redirect('store/order');
+		}
 
 		$this->load->model('Mlm_rules_model');
 		$data['title'] = 'MLM Business, Ranks & Payouts';
@@ -998,6 +1002,10 @@ public function change_currency($currency_code = null){
 		$userdetails = $this->userdetails();
 
 		if(empty($userdetails)){ redirect('/login'); }
+		if(($userdetails['type'] ?? '') === 'client' || (empty($userdetails['is_mlm_active']) && (int)($userdetails['reg_approved'] ?? 0) !== 1)){
+			$this->session->set_flashdata('error', 'Your account is pending admin approval of your qualifying purchase.');
+			redirect('store/order');
+		}
 
 		$this->load->model('Total_model');
 

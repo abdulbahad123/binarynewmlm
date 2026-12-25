@@ -96,135 +96,191 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                     // $googlerecaptcha is provided by Storeapp::view()
                 ?>
                 <div class="s26-checkout-card__body">
-                    <div class="row g-4">
-                        <!-- Login -->
-                        <div class="col-md-5">
-                            <div class="s26-auth-box">
-                                <h5 class="s26-auth-box__title">
-                                    <i class="fas fa-sign-in-alt"></i>
-                                    <?= __('store.login_with_existing_account') ?? 'Login' ?>
-                                </h5>
-                                <form id="login-form">
-                                    <input type="hidden" name="store_checkout" value="1">
-                                    <div class="mb-3">
-                                        <label class="s26-form-label"><?= __('store.username') ?? 'Username' ?></label>
-                                        <input type="text" name="username" class="s26-form-control" placeholder="<?= __('store.username') ?>">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="s26-form-label"><?= __('store.password') ?? 'Password' ?></label>
-                                        <input type="password" name="password" class="s26-form-control" placeholder="<?= __('store.password') ?>">
-                                    </div>
-                                    <?php if (isset($googlerecaptcha['client_login']) && $googlerecaptcha['client_login']) { ?>
-                                    <div class="mb-3">
-                                        <div class="g-recaptcha" id='client_login'></div>
-                                        <input type="hidden" name="captch_response">
-                                    </div>
-                                    <?php } ?>
-                                    <button type="submit" class="s26-btn-primary w-100 justify-content-center">
-                                        <?= __('store.login') ?? 'Login' ?>
-                                    </button>
-                                </form>
-                                <div class="s26-auth-divider">
-                                    <span><?= __('store.or') ?? 'or' ?></span>
-                                </div>
-                                <button id="btnGuestcontinues" class="s26-btn-outline w-100 justify-content-center">
-                                    <i class="fas fa-user-secret"></i>
-                                    <?= __('store.guest_checkout') ?? 'Guest Checkout' ?>
-                                </button>
-                            </div>
-                        </div>
+                    <style>
+                        .s26-auth-tabs {
+                            display: flex;
+                            gap: 8px;
+                            background: #f1f5f9;
+                            padding: 6px;
+                            border-radius: 12px;
+                            max-width: 540px;
+                            margin: 0 auto 24px;
+                        }
+                        .s26-auth-tab-btn {
+                            flex: 1;
+                            border: 0;
+                            background: transparent;
+                            padding: 11px 16px;
+                            border-radius: 9px;
+                            font-weight: 600;
+                            font-size: 0.95rem;
+                            color: #475569;
+                            cursor: pointer;
+                            transition: all 0.2s ease;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 8px;
+                        }
+                        .s26-auth-tab-btn.active {
+                            background: linear-gradient(135deg, #6366f1, #4f46e5);
+                            color: #ffffff;
+                            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+                        }
+                        .s26-auth-panel-wrap {
+                            max-width: 540px;
+                            margin: 0 auto;
+                        }
+                    </style>
 
-                        <div class="col-md-2 d-flex align-items-center justify-content-center">
-                            <div class="s26-auth-separator d-none d-md-block"></div>
+                    <div class="s26-auth-tabs" role="tablist">
+                        <button type="button" class="s26-auth-tab-btn active" data-checkout-auth-tab="login">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <?= __('store.login_with_existing_account') ?? 'Login' ?>
+                        </button>
+                        <button type="button" class="s26-auth-tab-btn" data-checkout-auth-tab="register">
+                            <i class="fas fa-user-plus"></i>
+                            <?= __('store.create_a_new_account') ?? 'Create New Account' ?>
+                        </button>
+                    </div>
+
+                    <div class="s26-auth-panel-wrap">
+                        <!-- Login -->
+                        <div id="checkout-auth-panel-login" class="s26-auth-box">
+                            <h5 class="s26-auth-box__title">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <?= __('store.login_with_existing_account') ?? 'Login' ?>
+                            </h5>
+                            <form id="login-form">
+                                <input type="hidden" name="store_checkout" value="1">
+                                <div class="mb-3">
+                                    <label class="s26-form-label"><?= __('store.username') ?? 'Username' ?></label>
+                                    <input type="text" name="username" class="s26-form-control" placeholder="<?= __('store.username') ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="s26-form-label"><?= __('store.password') ?? 'Password' ?></label>
+                                    <input type="password" name="password" class="s26-form-control" placeholder="<?= __('store.password') ?>">
+                                </div>
+                                <?php if (isset($googlerecaptcha['client_login']) && $googlerecaptcha['client_login']) { ?>
+                                <div class="mb-3">
+                                    <div class="g-recaptcha" id='client_login'></div>
+                                    <input type="hidden" name="captch_response">
+                                </div>
+                                <?php } ?>
+                                <button type="submit" class="s26-btn-primary w-100 justify-content-center">
+                                    <?= __('store.login') ?? 'Login' ?>
+                                </button>
+                            </form>
+                            <div class="text-center mt-3 small text-muted">
+                                New here? <a href="#" class="fw-semibold" onclick="document.querySelector('[data-checkout-auth-tab=\'register\']').click(); return false;">Create a new account</a> to purchase &amp; join.
+                            </div>
                         </div>
 
                         <!-- Register -->
-                        <div class="col-md-5">
-                            <div class="s26-auth-box">
-                                <h5 class="s26-auth-box__title">
-                                    <i class="fas fa-user-plus"></i>
-                                    <?= __('store.create_a_new_account') ?? 'Create Account' ?>
-                                </h5>
-                                <form id="register-form">
-                                    <input type="hidden" name="store_checkout" value="1">
-                                    <div class="row g-3">
-                                        <div class="col-6">
-                                            <label class="s26-form-label"><?= __('store.first_name') ?></label>
-                                            <input type="text" name="f_name" class="s26-form-control" placeholder="<?= __('store.first_name') ?>">
-                                        </div>
-                                        <div class="col-6">
-                                            <label class="s26-form-label"><?= __('store.last_name') ?></label>
-                                            <input type="text" name="l_name" class="s26-form-control" placeholder="<?= __('store.last_name') ?>">
-                                        </div>
+                        <div id="checkout-auth-panel-register" class="s26-auth-box d-none">
+                            <h5 class="s26-auth-box__title">
+                                <i class="fas fa-user-plus"></i>
+                                <?= __('store.create_a_new_account') ?? 'Create Account' ?>
+                            </h5>
+                            <form id="register-form">
+                                <input type="hidden" name="store_checkout" value="1">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <label class="s26-form-label"><?= __('store.first_name') ?></label>
+                                        <input type="text" name="f_name" class="s26-form-control" placeholder="<?= __('store.first_name') ?>">
                                     </div>
-                                    <div class="mb-3 mt-3">
-                                        <label class="s26-form-label"><?= __('store.username') ?></label>
-                                        <input type="text" name="username" class="s26-form-control" placeholder="<?= __('store.username') ?>">
+                                    <div class="col-6">
+                                        <label class="s26-form-label"><?= __('store.last_name') ?></label>
+                                        <input type="text" name="l_name" class="s26-form-control" placeholder="<?= __('store.last_name') ?>">
                                     </div>
-                                    <div class="mb-3">
-                                        <label class="s26-form-label"><?= __('store.email') ?></label>
-                                        <input type="email" name="email" class="s26-form-control" placeholder="<?= __('store.email') ?>">
+                                </div>
+                                <div class="mb-3 mt-3">
+                                    <label class="s26-form-label"><?= __('store.username') ?></label>
+                                    <input type="text" name="username" class="s26-form-control" placeholder="<?= __('store.username') ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="s26-form-label"><?= __('store.email') ?></label>
+                                    <input type="email" name="email" class="s26-form-control" placeholder="<?= __('store.email') ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="s26-form-label"><?= __('store.phone_number') ?></label>
+                                    <input type="text" name="phone" id="phoneregister" onkeypress="return isNumberKey(event);" class="s26-form-control">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="s26-form-label">Referral Code (Optional)</label>
+                                    <input type="text" name="referral_code" class="s26-form-control" placeholder="Enter referral code if any">
+                                </div>
+                                <script type="text/javascript">
+                                    var tel_inputre = intlTelInput(document.querySelector("#phoneregister"), {
+                                        initialCountry: "auto",
+                                        utilsScript: "<?= base_url('/assets/plugins/tel/js/utils.js?1562189064761') ?>",
+                                        separateDialCode: true,
+                                        dropdownContainer: document.body,
+                                        placeholderNumberType: "MOBILE",
+                                        autoPlaceholder: "aggressive",
+                                        geoIpLookup: function(success, failure) {
+                                            $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+                                                var countryCode = (resp && resp.country) ? resp.country : "";
+                                                success(countryCode);
+                                            });
+                                        },
+                                    });
+                                </script>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-6">
+                                        <label class="s26-form-label"><?= __('store.password') ?></label>
+                                        <input type="password" name="password" class="s26-form-control" placeholder="<?= __('store.password') ?>">
                                     </div>
-                                    <div class="mb-3">
-                                        <label class="s26-form-label"><?= __('store.phone_number') ?></label>
-                                        <input type="text" name="phone" id="phoneregister" onkeypress="return isNumberKey(event);" class="s26-form-control">
+                                    <div class="col-6">
+                                        <label class="s26-form-label"><?= __('store.confirm_password') ?></label>
+                                        <input type="password" name="c_password" class="s26-form-control" placeholder="<?= __('store.confirm_password') ?>">
                                     </div>
-                                    <script type="text/javascript">
-                                        var tel_inputre = intlTelInput(document.querySelector("#phoneregister"), {
-                                            initialCountry: "auto",
-                                            utilsScript: "<?= base_url('/assets/plugins/tel/js/utils.js?1562189064761') ?>",
-                                            separateDialCode: true,
-                                            dropdownContainer: document.body,
-                                            placeholderNumberType: "MOBILE",
-                                            autoPlaceholder: "aggressive",
-                                            geoIpLookup: function(success, failure) {
-                                                $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
-                                                    var countryCode = (resp && resp.country) ? resp.country : "";
-                                                    success(countryCode);
-                                                });
-                                            },
-                                        });
-                                    </script>
-                                    <div class="row g-3 mb-3">
-                                        <div class="col-6">
-                                            <label class="s26-form-label"><?= __('store.password') ?></label>
-                                            <input type="password" name="password" class="s26-form-control" placeholder="<?= __('store.password') ?>">
-                                        </div>
-                                        <div class="col-6">
-                                            <label class="s26-form-label"><?= __('store.confirm_password') ?></label>
-                                            <input type="password" name="c_password" class="s26-form-control" placeholder="<?= __('store.confirm_password') ?>">
-                                        </div>
-                                    </div>
-                                    <?php if (isset($googlerecaptcha['client_register']) && $googlerecaptcha['client_register']) { ?>
-                                    <div class="mb-3">
-                                        <div class="g-recaptcha" id='client_register'></div>
-                                        <input type="hidden" name="captch_response">
-                                    </div>
-                                    <?php } ?>
-                                    <?php if (
-                                        (isset($googlerecaptcha['client_register']) && $googlerecaptcha['client_register']) ||
-                                        (isset($googlerecaptcha['client_login']) && $googlerecaptcha['client_login'])
-                                    ) { ?>
-                                    <script async defer src='https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit'></script>
-                                    <script type="text/javascript">
-                                        var gcaptch = {};
-                                        var onloadCallback = function() {
-                                            var recaptchas = document.querySelectorAll('div[class=g-recaptcha]');
-                                            for (var i = 0; i < recaptchas.length; i++) {
-                                                gcaptch[recaptchas[i].id] = grecaptcha.render(recaptchas[i].id, {
-                                                    'sitekey' : '<?= $googlerecaptcha['sitekey'] ?>',
-                                                });
-                                            }
+                                </div>
+                                <?php if (isset($googlerecaptcha['client_register']) && $googlerecaptcha['client_register']) { ?>
+                                <div class="mb-3">
+                                    <div class="g-recaptcha" id='client_register'></div>
+                                    <input type="hidden" name="captch_response">
+                                </div>
+                                <?php } ?>
+                                <?php if (
+                                    (isset($googlerecaptcha['client_register']) && $googlerecaptcha['client_register']) ||
+                                    (isset($googlerecaptcha['client_login']) && $googlerecaptcha['client_login'])
+                                ) { ?>
+                                <script async defer src='https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit'></script>
+                                <script type="text/javascript">
+                                    var gcaptch = {};
+                                    var onloadCallback = function() {
+                                        var recaptchas = document.querySelectorAll('div[class=g-recaptcha]');
+                                        for (var i = 0; i < recaptchas.length; i++) {
+                                            gcaptch[recaptchas[i].id] = grecaptcha.render(recaptchas[i].id, {
+                                                'sitekey' : '<?= $googlerecaptcha['sitekey'] ?>',
+                                            });
                                         }
-                                    </script>
-                                    <?php } ?>
-                                    <button type="submit" class="s26-btn-primary w-100 justify-content-center">
-                                        <?= __('store.register') ?? 'Register' ?>
-                                    </button>
-                                </form>
-                            </div>
+                                    }
+                                </script>
+                                <?php } ?>
+                                <button type="submit" class="s26-btn-primary w-100 justify-content-center">
+                                    <?= __('store.register') ?? 'Register & Continue' ?>
+                                </button>
+                                <div class="text-center mt-3 small text-muted">
+                                    Already have an account? <a href="#" class="fw-semibold" onclick="document.querySelector('[data-checkout-auth-tab=\'login\']').click(); return false;">Login here</a>.
+                                </div>
+                            </form>
                         </div>
                     </div>
+
+                    <script type="text/javascript">
+                        document.querySelectorAll('[data-checkout-auth-tab]').forEach(function(btn) {
+                            btn.addEventListener('click', function() {
+                                var target = this.getAttribute('data-checkout-auth-tab');
+                                document.querySelectorAll('[data-checkout-auth-tab]').forEach(function(b) {
+                                    b.classList.toggle('active', b.getAttribute('data-checkout-auth-tab') === target);
+                                });
+                                document.getElementById('checkout-auth-panel-login').classList.toggle('d-none', target !== 'login');
+                                document.getElementById('checkout-auth-panel-register').classList.toggle('d-none', target !== 'register');
+                            });
+                        });
+                    </script>
                 </div>
             </div>
         </div>
