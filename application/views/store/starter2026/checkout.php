@@ -339,8 +339,10 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
         </div>
         <?php } ?>
 
-        <!-- ═══════════════ CART SUMMARY ═══════════════ -->
-        <div class="cart-wrapper">
+        <!-- ═══════════════ RESPONSIVE 2-COL CHECKOUT (hidden until logged in) ═══════════════ -->
+        <div class="checkout-main-grid" style="<?= (!$is_logged && empty($is_guest_flow)) ? 'display:none;' : '' ?>">
+        <div class="row g-4 align-items-start">
+        <div class="col-lg-5 cart-wrapper">
             <?php
                 $CI_chk =& get_instance();
                 $CI_chk->load->model('Mlm_rules_model');
@@ -351,17 +353,16 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                     $lastTot = end($totals);
                     $currentGrandTotal = (float)($lastTot['amount'] ?? 0);
                 }
-                if ($minPurchaseReq > 0 && $currentGrandTotal < $minPurchaseReq):
-                    $shortBy = $minPurchaseReq - $currentGrandTotal;
+                $belowMinPurchase = ($minPurchaseReq > 0 && $currentGrandTotal < $minPurchaseReq);
+                $shortBy = max(0, $minPurchaseReq - $currentGrandTotal);
             ?>
-            <div class="alert alert-warning d-flex align-items-center gap-3 mb-4 shadow-sm" id="min-purchase-warning-banner" style="border-radius:12px;">
+            <div class="alert alert-warning d-flex align-items-center gap-3 mb-3 shadow-sm <?= $belowMinPurchase ? '' : 'd-none' ?>" id="min-purchase-warning-banner" style="border-radius:12px;">
                 <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
                 <div>
                     <strong>Minimum Purchase Required: <?= c_format($minPurchaseReq) ?></strong>
-                    <div class="small">Your current order total is <strong><?= c_format($currentGrandTotal) ?></strong>. Please add <strong><?= c_format($shortBy) ?></strong> more to proceed with checkout and activate your membership.</div>
+                    <div class="small">Please add <strong id="min-purchase-short-amt"><?= c_format($shortBy) ?></strong> more to proceed with checkout and activate your membership.</div>
                 </div>
             </div>
-            <?php endif; ?>
             <div class="s26-checkout-card checkout-setp cart-step">
                 <div class="s26-checkout-card__header">
                     <i class="fas fa-receipt"></i>
@@ -374,8 +375,8 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
             </div>
         </div>
 
-        <!-- ═══════════════ SHIPPING FORM ═══════════════ -->
-        <div class="non-confirm mt-4">
+        <!-- ═══════════════ SHIPPING & PAYMENT FORM (Right Column) ═══════════════ -->
+        <div class="col-lg-7 non-confirm">
             <?php if(!empty($is_guest_flow) || $allow_shipping){ ?>
             <div class="checkout-form" <?= (!$is_logged) ? (empty($is_guest_flow) ? 'style="display:none;"' : "") : ""; ?>>
                 <div class="s26-checkout-card checkout-setp shipping-step">
@@ -506,14 +507,11 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
 
                             <div class="warning-div mt-3"></div>
 
-                            <?php $belowMinPurchase = ($minPurchaseReq > 0 && $currentGrandTotal < $minPurchaseReq); ?>
                             <div class="mt-4">
-                                <?php if ($belowMinPurchase): ?>
-                                    <div class="alert alert-danger small mb-3">
-                                        <i class="fas fa-ban me-1"></i>
-                                        Order total (<strong><?= c_format($currentGrandTotal) ?></strong>) is below the minimum required purchase of <strong><?= c_format($minPurchaseReq) ?></strong>.
-                                    </div>
-                                <?php endif; ?>
+                                <div id="below-min-alert" class="alert alert-danger small mb-3 <?= $belowMinPurchase ? '' : 'd-none' ?>">
+                                    <i class="fas fa-ban me-1"></i>
+                                    Order total is below the minimum required purchase of <strong><?= c_format($minPurchaseReq) ?></strong>.
+                                </div>
                                 <button type="button" class="s26-btn-primary s26-btn--lg w-100 justify-content-center confirm-order" <?= $belowMinPurchase ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : '' ?>>
                                     <i class="fas fa-lock me-2"></i>
                                     <?= __('store.confirm_and_pay') ?? 'Confirm & Pay' ?>
@@ -553,6 +551,8 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
             </div>
         </div>
         <?php } ?>
+        </div>
+        </div>
 
         <!-- ═══════════════ CONFIRM STEP (hidden by default) ═══════════════ -->
         <div class="confirm-checkout" style="display:none;">
@@ -714,7 +714,10 @@ function getCart() {
         beforeSend: function(){
             $(".cart-step .cart-body").html('<div class="text-center p-4"><div class="spinner-border spinner-border-sm text-primary"></div> <span class="text-muted ms-2"><?= __('store.loading') ?? 'Loading...' ?></span></div>');
         },
-        success: function(html){ $(".cart-step .cart-body").html(html); },
+        success: function(html){
+            $(".cart-step .cart-body").html(html);
+            syncMinPurchaseState();
+        },
         error: function(){ $(".cart-step .cart-body").html('<div class="text-danger p-3"><?= __('store.error_updating_cart') ?? 'Error updating cart.' ?></div>'); }
     });
 }
@@ -830,7 +833,7 @@ $(".confirm-order").on('click', function(){
                 if(result['confirm']){
                     $("#checkout-confirm").html(result['confirm']);
                     $(".confirm-checkout").show();
-                    $(".non-confirm, .cart-step, #min-purchase-warning-banner").hide();
+                    $(".checkout-main-grid, .non-confirm, .cart-step, #min-purchase-warning-banner").hide();
                     // Update step indicators to show confirm as active
                     $(".s26-checkout-step").each(function(){
                         var step = $(this).data('step');
@@ -865,7 +868,7 @@ $(".confirm-order").on('click', function(){
             } else {
                 $("#checkout-confirm").html(result);
                 $(".confirm-checkout").show();
-                $(".non-confirm, .cart-step, #min-purchase-warning-banner").hide();
+                $(".checkout-main-grid, .non-confirm, .cart-step, #min-purchase-warning-banner").hide();
                 // Update step indicators
                 $(".s26-checkout-step").each(function(){
                     var step = $(this).data('step');
@@ -879,11 +882,31 @@ $(".confirm-order").on('click', function(){
     });
 });
 
+function syncMinPurchaseState() {
+    var minReq = <?= (float)$minPurchaseReq ?>;
+    var grandTotal = parseFloat($('#checkout-cart-form').attr('data-grand-total') || '0');
+    if (isNaN(grandTotal)) grandTotal = 0;
+    var below = (minReq > 0 && grandTotal < minReq);
+    var $btn = $('.confirm-order');
+    var $banner = $('#min-purchase-warning-banner');
+    var $alert = $('#below-min-alert');
+    if (below) {
+        $btn.prop('disabled', true).css({opacity: 0.55, cursor: 'not-allowed'});
+        $banner.removeClass('d-none');
+        $alert.removeClass('d-none');
+    } else {
+        $btn.prop('disabled', false).css({opacity: '', cursor: ''});
+        $banner.addClass('d-none');
+        $alert.addClass('d-none');
+    }
+}
+
 function IsJsonString(str) { try { JSON.parse(str); } catch (e) { return false; } return true; }
 function backCheckout(){
     $("#checkout-confirm").html('');
     $(".confirm-checkout").hide();
-    $(".non-confirm, .cart-step, #min-purchase-warning-banner").show();
+    $(".checkout-main-grid, .non-confirm, .cart-step").show();
+    syncMinPurchaseState();
     // Reset step indicators
     $(".s26-checkout-step").each(function(){
         var step = $(this).data('step');
@@ -1021,7 +1044,7 @@ function isNumberKey(evt){
 $(function(){
     $("#checkout-confirm").html(<?= json_encode($confirm_html) ?>);
     $(".confirm-checkout").show();
-    $(".non-confirm, .cart-step, #min-purchase-warning-banner").hide();
+    $(".checkout-main-grid, .non-confirm, .cart-step, #min-purchase-warning-banner").hide();
     $('html,body').animate({ scrollTop: $(".confirm-checkout").offset().top - 80 }, 400);
 });
 </script>

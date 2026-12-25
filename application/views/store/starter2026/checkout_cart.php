@@ -9,9 +9,14 @@
  *   $totals    array   Order totals keyed by slug (subtotal, shipping, coupon, grand_total)
  */
 $currency = $store_currency ?? ($store_setting['currency_sign'] ?? '₹');
+$_cartGrandTotal = isset($totals['total']['amount']) ? (float)$totals['total']['amount'] : 0;
+if ($_cartGrandTotal <= 0 && !empty($totals)) {
+    $_lastTot = end($totals);
+    $_cartGrandTotal = (float)($_lastTot['amount'] ?? 0);
+}
 ?>
 
-<form id="checkout-cart-form">
+<form id="checkout-cart-form" data-grand-total="<?= $_cartGrandTotal ?>">
     <input type="hidden" name="checkout_page" value="true">
     <?php if (!empty($products)): ?>
     <div class="s26-checkout-cart">
