@@ -1359,18 +1359,10 @@ public function ajax_login(){
 			if($user_details_array['type'] == 'client' || $user_details_array['type'] == 'user'){
 				$this->user->update_user_login($user_details_array['id']);
 
-				if($user_details_array['type'] == 'user' && $user_details_array['reg_approved'] == 1) {
-					$this->session->set_userdata(array('client'=>$user_details_array));
-					$json['success'] = true;
-				} else if($user_details_array['type'] == 'client'){
-					$this->session->set_userdata(array('client'=>$user_details_array));
-					$json['success'] = true;
-				} else {
-					$json['errors']['password'] = __('user.registration_approval_pending');
-					echo json_encode($json); exit;
-				}
-				
-				if($user_details_array['type'] == 'user') {
+				$this->session->set_userdata(array('client'=>$user_details_array));
+				$json['success'] = true;
+
+				if($user_details_array['type'] == 'user' && ((int)$user_details_array['reg_approved'] === 1 || !empty($user_details_array['is_mlm_active']))) {
 					$this->session->set_userdata(array('user'=>$user_details_array));
 					$this->Cart->setcookieAffiliate('');
 					$this->Cart->updateCartRefereId($user_details_array['id']);
@@ -2793,7 +2785,9 @@ public function ajax_login(){
 						'username'                  => $this->input->post('username',true),
 						'password'                  => sha1($this->input->post('password',true)),
 						'refid'                     => $resolvedRefId,
-						'type'                      => 'client',
+						'type'                      => 'user',
+						'reg_approved'              => 0,
+						'is_mlm_active'             => 0,
 						'Country'                   => (int)$geo['id'],
 						'City'                      => (string)$geo['city'],
 						'phone'                     => $this->input->post('PhoneNumberInput',true),
@@ -2851,12 +2845,12 @@ public function ajax_login(){
 					$this->session->set_userdata(array('client'=>$user_details_array));
 
 					$notificationData = array(
-						'notification_url'          => '/listclients/'.$data,
-						'notification_type'         =>  'client',
-						'notification_title'        =>  __('user.new_client_registration'),
+						'notification_url'          => '/userslist',
+						'notification_type'         =>  'user',
+						'notification_title'        =>  'New Customer/Member Registration (Pending Purchase Approval)',
 						'notification_viewfor'      =>  'admin',
 						'notification_actionID'     =>  $data,
-						'notification_description'  =>  $this->input->post('firstname',true).' '.$this->input->post('lastname',true).' register as a client on affiliate Program on '.date('Y-m-d H:i:s'),
+						'notification_description'  =>  $this->input->post('f_name',true).' '.$this->input->post('l_name',true).' registered via store checkout on '.date('Y-m-d H:i:s'),
 						'notification_is_read'      =>  '0',
 						'notification_created_date' =>  date('Y-m-d H:i:s'),
 						'notification_ipaddress'    =>  $_SERVER['REMOTE_ADDR']

@@ -211,7 +211,11 @@
 				}
 
 				if($users['reg_approved'] != 0 && $users['reg_approved'] != 2){ ?>
-					
+					<div class="pt-1 border-top mt-1">
+						<button type="button" class="btn btn-sm btn-outline-danger w-100" data-approval-change="2" data-user-id='<?= $users['id'] ?>'>
+							<i class="fa fa-ban me-1"></i>Disable
+						</button>
+					</div>
 				<?php } else { ?>
 					<div class="pt-1 border-top mt-0">
 						<div class="btn-group btn-group-sm w-100" role="group">
@@ -228,6 +232,25 @@
 				<?php }
 			}
 		?>
+		<?php
+			$CI_u =& get_instance();
+			$uOrderStats = $CI_u->db->query(
+				"SELECT COUNT(*) AS cnt, COALESCE(SUM(CASE WHEN status = 1 THEN total ELSE 0 END), 0) AS approved_total, MAX(id) AS latest_id
+				 FROM `order` WHERE user_id = ?",
+				[(int)$users['id']]
+			)->row_array();
+			$uOrderCnt = (int)($uOrderStats['cnt'] ?? 0);
+			$uApprovedTotal = (float)($uOrderStats['approved_total'] ?? 0);
+			$uLatestOrderId = (int)($uOrderStats['latest_id'] ?? 0);
+		?>
+		<div class="pt-1 mt-1 border-top small text-muted">
+			<div>Purchase: <strong class="text-dark"><?= c_format($uApprovedTotal) ?></strong> (<?= $uOrderCnt ?>)</div>
+			<?php if ($uLatestOrderId > 0): ?>
+				<a href="<?= base_url('admincontrol/vieworder/' . $uLatestOrderId) ?>" class="text-primary text-decoration-none" target="_blank">
+					<i class="fa fa-shopping-bag me-1"></i>View Order #<?= $uLatestOrderId ?>
+				</a>
+			<?php endif; ?>
+		</div>
 		</div>
 	</td>
 

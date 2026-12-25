@@ -90,6 +90,9 @@ class Mlm_rules_model extends CI_Model {
             $this->db->query("ALTER TABLE `users` ADD COLUMN `referral_code` VARCHAR(64) NULL DEFAULT NULL");
         }
 
+        // Unify legacy client rows into user rows so all members/customers live in Users List
+        $this->db->query("UPDATE `users` SET `type` = 'user' WHERE `type` = 'client'");
+
         self::$schemaReady = true;
     }
 

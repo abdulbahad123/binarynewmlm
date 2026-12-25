@@ -9976,6 +9976,14 @@ class Admincontrol extends MY_Controller {
 								$json['approvals_status'] = $this->Product_model->process_approval($approval_data);
 
 								if($json['approvals_status']['status']) {
+									$this->load->model('Mlm_rules_model');
+									$isActiveFlag = ((int)$approval_data['reg_approved'] === 1) ? 1 : 0;
+									foreach ((array)$approval_data['users_ids'] as $apUid) {
+										$this->db->where('id', (int)$apUid)->update('users', ['is_mlm_active' => $isActiveFlag]);
+										if ($isActiveFlag === 1) {
+											$this->Mlm_rules_model->ensureUserReferralCode((int)$apUid);
+										}
+									}
 
 									$this->load->model('Mail_model');
 
@@ -18165,11 +18173,17 @@ class Admincontrol extends MY_Controller {
 				$checkUser = $this->Product_model->getUserInfo($user_id);
 				$json['approvals_status']['status'] = 'NULL';
 
-				if ($checkUser[0]->reg_approved == '0' || $checkUser[0]->reg_approved == '2') {
+				if ((int)$checkUser[0]->reg_approved !== (int)$approval_data['reg_approved']) {
 					if(!empty($approval_data)) {
 						$json['approvals_status'] = $this->Product_model->process_approval($approval_data);
 
 						if($json['approvals_status']['status']) {
+							$this->load->model('Mlm_rules_model');
+							$isActiveFlag = ((int)$approval_data['reg_approved'] === 1) ? 1 : 0;
+							$this->db->where('id', (int)$approval_data['users_ids'])->update('users', ['is_mlm_active' => $isActiveFlag]);
+							if ($isActiveFlag === 1) {
+								$this->Mlm_rules_model->ensureUserReferralCode((int)$approval_data['users_ids']);
+							}
 							$this->load->model('Mail_model');
 							$user = App\User::find(array('id' => $approval_data['users_ids']));
 							if(isset($post['approve_users']) && !empty($post['approve_users'])) {
