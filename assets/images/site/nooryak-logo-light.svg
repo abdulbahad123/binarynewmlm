@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 48" width="296" height="48" role="img" aria-label="Nooryak-Network">
+  <defs>
+    <linearGradient id="nyGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <mask id="nyCutout">
+      <rect x="2" y="4" width="40" height="40" rx="12" fill="#ffffff"/>
+      <path d="M13 33V15h4.2l9.6 11.4V15H31v18h-4.2L17.2 21.6V33H13z" fill="#000000"/>
+    </mask>
+  </defs>
+  <rect x="2" y="4" width="40" height="40" rx="12" fill="url(#nyGradLight)" mask="url(#nyCutout)"/>
+  <circle cx="35" cy="11" r="3" fill="#34d399"/>
+  <text x="52" y="31" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#ffffff">Nooryak-Network</text>
+</svg>

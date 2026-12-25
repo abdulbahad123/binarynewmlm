@@ -1,0 +1,5 @@
+Affiliate_Management_system.zip
+Affiliate_Management_system/
+*.log
+application/cache/*.json
+application/logs/log-*.php

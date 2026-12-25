@@ -1,0 +1,229 @@
+/* Nooryak-Network Orange-Red Gradient Theme (Landing, Admin & User Dashboards) */
+:root {
+    --ny-orange-grad: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0));
+    --ny-orange-border: rgb(255, 61, 0);
+    --ny-orange-solid: rgb(255, 61, 0);
+    --ny-orange-soft: rgba(255, 122, 24, 0.12);
+    --bs-primary: rgb(255, 61, 0);
+    --primary: rgb(255, 61, 0);
+}
+
+/* Primary Buttons & Badges */
+.btn-primary,
+.glass-btn-primary,
+.glass-cta-hero,
+.admin-login-btn,
+.nav-pills .nav-link.active,
+.page-item.active .page-link {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.glass-btn-primary:hover,
+.glass-cta-hero:hover {
+    background: linear-gradient(135deg, rgb(255, 100, 10), rgb(230, 50, 0)) !important;
+    border-color: rgb(230, 50, 0) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: rgb(255, 61, 0) !important;
+    border-color: rgb(255, 61, 0) !important;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+}
+
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50),
+.text-bg-primary {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+}
+
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) h1,
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) h2,
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) h3,
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) h4,
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) small,
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) i,
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) .text-primary,
+.bg-primary:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50) .text-muted {
+    color: #ffffff !important;
+}
+
+.bg-primary.bg-opacity-10 {
+    background: rgba(255, 122, 24, 0.12) !important;
+    border-color: rgba(255, 61, 0, 0.2) !important;
+}
+
+.bg-primary.bg-opacity-25 {
+    background: rgba(255, 122, 24, 0.22) !important;
+}
+
+.text-primary {
+    color: rgb(255, 61, 0) !important;
+}
+
+.border-primary {
+    border-color: rgb(255, 61, 0) !important;
+}
+
+/* Admin & User/Vendor Topbars = Sleek Black (#0b0f19) so Nooryak logo is crisp & visible */
+.topbar-header,
+.admin-topbar,
+.user-topbar,
+.navbar.bg-primary,
+header.navbar[style] {
+    background: #0b0f19 !important;
+    border-bottom: 1px solid #1e293b !important;
+}
+
+/* Violet + Orange Mixed Gradient for Hero Banners & Cards */
+.v15-hero,
+.lb-hero,
+.ms-hero,
+.admin-login-brand-panel,
+.card-header.bg-primary {
+    background: linear-gradient(135deg, #2e1065 0%, #5b21b6 45%, #c2410c 82%, #ff7a18 100%) !important;
+    border-color: rgb(255, 61, 0) !important;
+}
+
+/* Active nav item in user/admin horizontal nav */
+.navbar-nav .nav-link.active,
+.mobile-nav-item.active {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+}
+
+/* Landing Page (index13) Violet + Warm Orange Mixed Background & Dark Frosted Right Card */
+.glass-pro-wrapper,
+body.glass-pro-body,
+body.landing-page,
+.glass-pro-shell,
+.ny-landing-bg {
+    background: linear-gradient(135deg, #2e1065 0%, #4c1d95 45%, #7c2d12 82%, #9a3412 100%) !important;
+    background-attachment: fixed !important;
+}
+
+.ny-showcase-card,
+.glass-showcase-card {
+    background: rgba(15, 23, 42, 0.34) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+}
+
+.ny-showcase-card p,
+.ny-showcase-card small,
+.glass-showcase-card p {
+    color: #e2e8f0 !important;
+}
+
+/* Full Dark Mode Support when user clicks the Dark Mode toggle */
+[data-bs-theme="dark"] .glass-pro-wrapper,
+[data-bs-theme="dark"] body.glass-pro-body,
+[data-bs-theme="dark"] body.landing-page,
+[data-bs-theme="dark"] .glass-pro-shell,
+[data-bs-theme="dark"] .ny-landing-bg,
+html[data-bs-theme="dark"] body,
+html[data-bs-theme="dark"] .main-content,
+html[data-bs-theme="dark"] .page-content {
+    background: #090d16 !important;
+    background-image: none !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-bs-theme="dark"] .glass-navbar {
+    background: rgba(9, 13, 22, 0.92) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-bs-theme="dark"] .ny-showcase-card,
+html[data-bs-theme="dark"] .card {
+    background-color: #111827 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.ny-hero-badge,
+.ny-hero-dot,
+.glass-navbar .glass-btn-register,
+.glass-feature-icon,
+.btn-submit,
+.aff-btn-submit,
+.reg_form .btn-submit,
+.reg_form button[type="submit"] {
+    background: linear-gradient(135deg, rgb(255, 122, 24), rgb(255, 61, 0)) !important;
+    border-color: rgb(255, 61, 0) !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+/* Admin Dashboard Hero (.dash-hero) — Violet + Orange Gradient & White Glass UI */
+.dash-hero {
+    background: linear-gradient(135deg, #2e1065 0%, #4c1d95 45%, #9a3412 85%, #ea580c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    box-shadow: 0 14px 34px rgba(46, 16, 101, 0.28) !important;
+}
+.dash-hero-top,
+.dash-hero-actions,
+.dash-hero-app-status {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+}
+.dash-hero-greeting {
+    color: #ffffff !important;
+}
+.dash-hero-tag-outline {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+.dash-hero-tile {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(8px);
+}
+.dash-hero-tile:hover {
+    background: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgba(255, 255, 255, 0.38) !important;
+    color: #ffffff !important;
+}
+.dash-hero-tile-lbl {
+    color: #ffffff !important;
+}
+.dash-hero-tile-ico {
+    background: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+.dash-hero-qc-label {
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+.dash-hero-qc-items .dash-qb-btn {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+}
+.dash-hero-qc-items .dash-qb-btn:hover {
+    background: rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+}
+.dash-hero-qc-items .dash-qb-ico {
+    background: #ffffff !important;
+}
+.dash-hero-app-status,
+.dash-hero-app-detail {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+
