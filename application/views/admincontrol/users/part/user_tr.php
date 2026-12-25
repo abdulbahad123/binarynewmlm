@@ -243,8 +243,8 @@
 			$uApprovedTotal = (float)($uOrderStats['approved_total'] ?? 0);
 			$uLatestOrderId = (int)($uOrderStats['latest_id'] ?? 0);
 			$uProofFile = '';
-			if ($uLatestOrderId > 0) {
-				$uProofRow = $CI_u->db->query("SELECT proof FROM payment_proof WHERE order_id = ? ORDER BY id DESC LIMIT 1", [$uLatestOrderId])->row_array();
+			if ($uLatestOrderId > 0 && $CI_u->db->table_exists('order_proof')) {
+				$uProofRow = $CI_u->db->query("SELECT proof FROM order_proof WHERE order_id = ? ORDER BY id DESC LIMIT 1", [$uLatestOrderId])->row_array();
 				$uProofFile = (string)($uProofRow['proof'] ?? '');
 			}
 		?>
