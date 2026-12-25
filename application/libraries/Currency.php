@@ -168,12 +168,15 @@ class Currency {
 	    $shorten_amount = $amount;
 
 	    if ($enable_shorten == 1) {
-	        if ($amount >= 1000 && $amount < 1000000) {
+	        if ($amount >= 10000000) {
+	            $shorten_amount = round($amount / 10000000, 2);
+	            $shorten_suffix = " Cr";
+	        } elseif ($amount >= 100000) {
+	            $shorten_amount = round($amount / 100000, 2);
+	            $shorten_suffix = " Lakh";
+	        } elseif ($amount >= 1000) {
 	            $shorten_amount = round($amount / 1000, 1);
 	            $shorten_suffix = "k";
-	        } elseif ($amount >= 1000000) {
-	            $shorten_amount = round($amount / 1000000, 1);
-	            $shorten_suffix = "M";
 	        }
 	    }
 
