@@ -759,8 +759,35 @@ class Mlm_rules_model extends CI_Model {
             }
 
             $idsCsv = implode(',', $info['ids']);
-            $userRow = $this->db->get_where('users', ['id' => $uid])->row_array();
-            $pmSettings = $userRow ? $this->Wallet_model->getPrimaryPaymentmethodData($userRow) : [];
+            $pmSettings = [];
+            if ($info['method'] === 'bank_transfer') {
+                $pd = $this->db->query(
+                    "SELECT * FROM payment_detail WHERE payment_created_by = ? ORDER BY payment_id DESC LIMIT 1",
+                    [$uid]
+                )->row_array();
+                if ($pd) {
+                    $pmSettings = [
+                        'account_name'   => $pd['payment_account_name'] ?? '',
+                        'account_number' => $pd['payment_account_number'] ?? '',
+                        'bank_name'      => $pd['payment_bank_name'] ?? '',
+                        'ifsc_code'      => $pd['payment_ifsc_code'] ?? '',
+                    ];
+                }
+            } elseif ($info['method'] === 'paypal') {
+                $pp = $this->db->query(
+                    "SELECT paypal_email FROM paypal_accounts WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+                    [$uid]
+                )->row_array();
+                if ($pp) {
+                    $pmSettings = ['paypal_email' => $pp['paypal_email'] ?? ''];
+                }
+            } else {
+                $this->load->model('Payment_details_model');
+                $pmSettings = $this->Payment_details_model->getUserPaymentData($uid, $info['method']);
+                if (!is_array($pmSettings)) {
+                    $pmSettings = [];
+                }
+            }
 
             $this->db->query("UPDATE wallet SET wv = 'V2', status = 2 WHERE id IN ({$idsCsv})");
 
