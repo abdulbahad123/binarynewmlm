@@ -1056,7 +1056,7 @@ public function getGrowthPercentage($a, $b) {
 		$totals['weekly_earnings'] = $this->getUserBalance($user_id, ['week' => true]);
 		
 		// Calculate total earnings (all time) - include ALL transactions (approved + pending)
-		$totals['total_earnings'] = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE user_id={$user_id} AND amount > 0 AND type IN('sale_commission','click_commission','membership_plan_bonus','welcome_bonus','refer_sale_commission','refer_click_commission','external_click_commission','form_click_commission','refer_registration_commission','admin_transaction','award_level_comission','milestone_bonus')")->row()->total;
+		$totals['total_earnings'] = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE user_id={$user_id} AND amount > 0 AND type IN('sale_commission','click_commission','membership_plan_bonus','welcome_bonus','refer_sale_commission','refer_click_commission','external_click_commission','form_click_commission','refer_registration_commission','admin_transaction','award_level_comission','milestone_bonus','direct_referral_qualifying_bonus','mlm_rank_reward','repurchase_level_commission')")->row()->total;
 
 		//$totals['user_balance'] = $this->getUserBalance($user_id) - $totals['wallet_accept_amount'];
 
@@ -1157,7 +1157,7 @@ public function getGrowthPercentage($a, $b) {
 		if (!isset($filter['month']) && !isset($filter['week'])) {
 			$welcome_bonus = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE type IN('welcome_bonus','membership_plan_bonus') AND user_id={$user_id}")->row()->total;
 		}
-		$admin_transaction = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE type IN ('admin_transaction','award_level_comission','milestone_bonus') AND user_id={$user_id} {$wallet_where} ")->row()->total;
+		$admin_transaction = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE type IN ('admin_transaction','award_level_comission','milestone_bonus','direct_referral_qualifying_bonus','mlm_rank_reward','repurchase_level_commission') AND user_id={$user_id} {$wallet_where} ")->row()->total;
 
 		$user_balance = $this->db->query("SELECT SUM(vd_amount) as total FROM vendor_deposit WHERE vd_status=1 AND vd_user_id={$user_id} {$deposit_where} ")->row()->total;
 
@@ -1487,7 +1487,7 @@ public function getGrowthPercentage($a, $b) {
 		$vendor_order_external_refer_commission_pay = $this->db->query("SELECT SUM(`wallet`.`amount`) as total FROM `wallet` INNER JOIN `integration_orders` ON `integration_orders`.`id` = `wallet`.`reference_id_2` WHERE `wallet`.`type` ='refer_sale_commission' AND `integration_orders`.`vendor_id` = {$user_id} AND `wallet`.`status` > 0 {$wallet_where} ")->row()->total;
 		
 		$welcome_bonus = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE type IN('welcome_bonus','membership_plan_bonus') AND user_id={$user_id} {$wallet_where} ")->row()->total;
-		$admin_transaction = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE type IN ('admin_transaction','award_level_comission','milestone_bonus') AND user_id={$user_id} {$wallet_where} ")->row()->total;
+		$admin_transaction = $this->db->query("SELECT SUM(amount) as total FROM wallet WHERE type IN ('admin_transaction','award_level_comission','milestone_bonus','direct_referral_qualifying_bonus','mlm_rank_reward','repurchase_level_commission') AND user_id={$user_id} {$wallet_where} ")->row()->total;
 
 		$user_balance = $this->db->query("SELECT SUM(vd_amount) as total FROM vendor_deposit WHERE vd_status=1 AND vd_user_id={$user_id} {$deposit_where} ")->row()->total;
 
