@@ -411,7 +411,7 @@ class Mlm_rules_model extends CI_Model {
         }
 
         $alreadyAwarded = $this->db->query(
-            "SELECT id FROM wallet WHERE user_id = ? AND type = 'direct_referral_qualifying_bonus' LIMIT 1",
+            "SELECT id FROM wallet WHERE user_id = ? AND type IN ('direct_referral_qualifying_bonus', 'direct_referral_qualifying_bon') LIMIT 1",
             [$referrerId]
         )->row_array();
 
