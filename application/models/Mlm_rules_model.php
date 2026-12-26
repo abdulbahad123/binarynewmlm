@@ -80,6 +80,27 @@ class Mlm_rules_model extends CI_Model {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
         ");
 
+        $this->db->query("
+            CREATE TABLE IF NOT EXISTS `mlm_admin_funds` (
+                `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                `amount` DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+                `note` VARCHAR(255) NOT NULL DEFAULT '',
+                `created_by` INT UNSIGNED NOT NULL DEFAULT 1,
+                `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (`id`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+
+        $fundCnt = (int)($this->db->query("SELECT COUNT(*) AS cnt FROM `mlm_admin_funds`")->row_array()['cnt'] ?? 0);
+        if ($fundCnt === 0) {
+            $this->db->insert('mlm_admin_funds', [
+                'amount'     => 75000.00,
+                'note'       => 'Initial Admin Wallet Fund',
+                'created_by' => 1,
+                'created_at' => date('Y-m-d H:i:s'),
+            ]);
+        }
+
         $colActive = $this->db->query("SHOW COLUMNS FROM `users` LIKE 'is_mlm_active'")->row_array();
         if (empty($colActive)) {
             $this->db->query("ALTER TABLE `users` ADD COLUMN `is_mlm_active` TINYINT(1) NOT NULL DEFAULT 0");
@@ -958,6 +979,37 @@ class Mlm_rules_model extends CI_Model {
             'rank_awards'     => $rankAwards,
             'monthly_payouts' => $monthlyPayouts,
             'top_earners'     => $topEarners,
+            'admin_funds_total' => $this->getAdminFundsTotal(),
+            'admin_funds'       => $this->getAdminFunds(15),
         ];
+    }
+
+    public function addAdminFund($amount, $note = '', $adminId = 1) {
+        $amount = round((float)$amount, 2);
+        if ($amount == 0) {
+            return false;
+        }
+        $this->db->insert('mlm_admin_funds', [
+            'amount'     => $amount,
+            'note'       => trim((string)$note) ?: 'Admin Wallet Top-up',
+            'created_by' => (int)$adminId,
+            'created_at' => date('Y-m-d H:i:s'),
+        ]);
+        return (int)$this->db->insert_id();
+    }
+
+    public function getAdminFundsTotal() {
+        if (!$this->db->table_exists('mlm_admin_funds')) {
+            return 0.0;
+        }
+        $row = $this->db->query("SELECT COALESCE(SUM(amount), 0) AS total FROM `mlm_admin_funds`")->row_array();
+        return round((float)($row['total'] ?? 0), 2);
+    }
+
+    public function getAdminFunds($limit = 15) {
+        if (!$this->db->table_exists('mlm_admin_funds')) {
+            return [];
+        }
+        return $this->db->query("SELECT * FROM `mlm_admin_funds` ORDER BY id DESC LIMIT ?", [(int)$limit])->result_array();
     }
 }

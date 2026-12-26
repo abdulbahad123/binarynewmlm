@@ -38,6 +38,47 @@
 		</div>
 	</div>
 
+	<div class="col-12">
+		<div class="card m-b-30">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h5 class="card-title mb-0">Admin Wallet Fund (Added: <?= c_format($report['admin_funds_total'] ?? 0) ?>)</h5>
+			</div>
+			<div class="card-body">
+				<form method="post" action="<?= base_url('admincontrol/mlm_add_admin_fund') ?>" class="row g-2 align-items-end mb-3">
+					<div class="col-md-4">
+						<label class="form-label">Amount (₹)</label>
+						<input type="number" step="0.01" name="amount" class="form-control" placeholder="e.g. 75000" required>
+					</div>
+					<div class="col-md-6">
+						<label class="form-label">Note</label>
+						<input type="text" name="note" class="form-control" placeholder="e.g. Company Capital / Admin Wallet Top-up">
+					</div>
+					<div class="col-md-2">
+						<button type="submit" class="btn btn-success w-100">Add Fund</button>
+					</div>
+				</form>
+				<?php if (!empty($report['admin_funds'])): ?>
+					<div class="table-responsive">
+						<table class="table table-sm table-bordered mb-0">
+							<thead>
+								<tr><th>Amount</th><th>Note</th><th>Date</th></tr>
+							</thead>
+							<tbody>
+								<?php foreach ($report['admin_funds'] as $af): ?>
+									<tr>
+										<td><strong><?= c_format($af['amount']) ?></strong></td>
+										<td><?= htmlspecialchars($af['note']) ?></td>
+										<td><?= htmlspecialchars($af['created_at']) ?></td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+	</div>
+
 	<div class="col-lg-6">
 		<div class="card m-b-30">
 			<div class="card-header d-flex justify-content-between align-items-center">

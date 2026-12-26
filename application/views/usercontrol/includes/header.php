@@ -954,6 +954,7 @@
                                         <span><?= __('user.page_title_dashboard') ?></span>
                                     </a>
                                     
+                                    <?php if (false): ?>
                                     <a href="<?= base_url('usercontrol/analytics_dashboard') ?>" class="mobile-nav-item">
                                         <i class="fas fa-chart-line"></i>
                                         <span><?= __('user.analytics') ?></span>
@@ -963,6 +964,7 @@
                                         <i class="fas fa-trophy"></i>
                                         <span><?= __('user.leaderboard') ?: 'Leaderboard' ?></span>
                                     </a>
+                                    <?php endif; ?>
 
                                     <a href="<?= base_url('usercontrol/mlm_business') ?>" class="mobile-nav-item">
                                         <i class="fas fa-sitemap"></i>
@@ -989,7 +991,7 @@
                                                     <i class="fas fa-list-alt"></i>
                                                     <span><?= __('user.usercontrol_wallet_requests_list') ?></span>
                                                 </a>
-                                                <?php if($userdetails['is_vendor']==0 || ($userdetails['is_vendor']==1 && $market_vendor['marketvendorpanelmode'] ==0 )) { ?>
+                                                <?php if(false && ($userdetails['is_vendor']==0 || ($userdetails['is_vendor']==1 && $market_vendor['marketvendorpanelmode'] ==0 ))) { ?>
                                                 <a href="<?= base_url('usercontrol/store_markettools') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-link"></i>
                                                     <span><?= __('user.page_title_my_links') ?></span>
@@ -1262,17 +1264,19 @@
                             </a>
                         </li>
                         
+                        <?php if (false): ?>
                         <li class="nav-item">
                             <a href="<?= base_url('usercontrol/analytics_dashboard') ?>" class="nav-link text-white px-3 py-2 rounded">
                                 <i class="fas fa-chart-line me-2"></i><?= __('user.analytics') ?>
                             </a>
-                </li>
+                        </li>
 
                         <li class="nav-item">
                             <a href="<?= base_url('usercontrol/leaderboard') ?>" class="nav-link text-white px-3 py-2 rounded">
                                 <i class="fas fa-trophy me-2"></i><?= __('user.leaderboard') ?: 'Leaderboard' ?>
                             </a>
                         </li>
+                        <?php endif; ?>
 
                         <li class="nav-item">
                             <a href="<?= base_url('usercontrol/mlm_business') ?>" class="nav-link text-white px-3 py-2 rounded">
@@ -1294,6 +1298,7 @@
                                         <a href="<?= base_url('usercontrol/mywallet') ?>" target="_blank" class="btn btn-sm btn-link text-muted px-2" title="<?= __('user.open_in_new_tab') ?>"><i class="fas fa-external-link-alt"></i></a>
                           </div>
                                 </li>
+                                <?php if (false): ?>
                                 <li>
                                     <div class="d-flex align-items-center">
                                         <a class="dropdown-item flex-grow-1" href="<?= base_url('usercontrol/all_transaction') ?>">
@@ -1302,6 +1307,7 @@
                                         <a href="<?= base_url('usercontrol/all_transaction') ?>" target="_blank" class="btn btn-sm btn-link text-muted px-2" title="<?= __('user.open_in_new_tab') ?>"><i class="fas fa-external-link-alt"></i></a>
                             </div>
                                 </li>
+                                <?php endif; ?>
                                 <li>
                                     <div class="d-flex align-items-center">
                                         <a class="dropdown-item flex-grow-1" href="<?= base_url('usercontrol/wallet_requests_list') ?>">
@@ -1310,7 +1316,7 @@
                                         <a href="<?= base_url('usercontrol/wallet_requests_list') ?>" target="_blank" class="btn btn-sm btn-link text-muted px-2" title="<?= __('user.open_in_new_tab') ?>"><i class="fas fa-external-link-alt"></i></a>
                           </div>
                                 </li>
-                                <?php if($userdetails['is_vendor']==0 || ($userdetails['is_vendor']==1 && $market_vendor['marketvendorpanelmode'] ==0 )) { ?>
+                                <?php if(false && ($userdetails['is_vendor']==0 || ($userdetails['is_vendor']==1 && $market_vendor['marketvendorpanelmode'] ==0 ))) { ?>
                     <li><hr class="dropdown-divider"></li>
                                 <li><h6 class="dropdown-header"><i class="fas fa-link me-2"></i><?= __('user.links') ?></h6></li>
                                 <li>

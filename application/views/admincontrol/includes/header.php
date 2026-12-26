@@ -372,7 +372,7 @@
                                         <i class="fas fa-home"></i>
                                         <span><?= __('admin.menu_dashboard') ?></span>
                                     </a>
-                                    <?php if (function_exists('can_admin') && can_admin('analytics')): ?>
+                                    <?php if (false && function_exists('can_admin') && can_admin('analytics')): ?>
                                     <a href="<?= base_url('admincontrol/analytics_dashboard') ?>" class="mobile-nav-item">
                                         <i class="fas fa-chart-line"></i>
                                         <span><?= __('admin.analytics') ?></span>
@@ -709,7 +709,7 @@
                             <span><?= __('admin.menu_dashboard') ?></span>
                         </a>
                         
-                        <?php if (function_exists('can_admin') && can_admin('analytics')): ?>
+                        <?php if (false && function_exists('can_admin') && can_admin('analytics')): ?>
                         <a href="<?= base_url('admincontrol/analytics_dashboard') ?>" class="nav-item px-3 py-2 text-decoration-none rounded d-flex align-items-center">
                             <i class="fas fa-chart-line me-2"></i>
                             <span><?= __('admin.analytics') ?></span>
@@ -724,7 +724,7 @@
                                 <span><?= __('admin.nav_marketing') ?></span>
                             </a>
                             <div class="dropdown-menu">
-                                <?php if(can_admin('marketing.campaigns') && $sidebar_data['market_tools_is_enable'] == 1): ?>
+                                <?php if(false && can_admin('marketing.campaigns') && $sidebar_data['market_tools_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('integration/integration_tools') ?>">
                                     <i class="fas fa-bullhorn"></i> <?= __('admin.nav_campaigns') ?>
                                 </a>
@@ -736,7 +736,7 @@
                                 </a>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('reports.orders') && $sidebar_data['membership_is_enable'] == 1): ?>
+                                <?php if(false && can_admin('reports.orders') && $sidebar_data['membership_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('membership/membership_orders') ?>">
                                     <i class="fas fa-crown"></i> <?= __('admin.nav_membership') ?>
                                 </a>
@@ -748,7 +748,7 @@
                                 </a>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('marketing') && $sidebar_data['award_level_is_enable'] == 1): ?>
+                                <?php if(false && can_admin('marketing') && $sidebar_data['award_level_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/award_level') ?>">
                                     <i class="fas fa-award"></i> <?= __('admin.nav_rewards') ?>
                                 </a>
@@ -767,9 +767,11 @@
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/store_banners') ?>">
                                     <i class="fas fa-images"></i> Storefront Banners
                                 </a>
+                                <?php if (false): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/shiprocket_setting') ?>">
                                     <i class="fas fa-shipping-fast"></i> Shiprocket Settings
                                 </a>
+                                <?php endif; ?>
                                 <?php endif; ?>
 
                                 <?php if(can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>

@@ -22112,4 +22112,20 @@ class Admincontrol extends MY_Controller {
 		redirect('admincontrol/mlm_business_reports');
 	}
 
+	public function mlm_add_admin_fund() {
+		$userdetails = $this->userdetails();
+		$this->load->model('Mlm_rules_model');
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			$amount = (float)$this->input->post('amount', true);
+			$note = trim((string)$this->input->post('note', true));
+			if ($amount == 0) {
+				$this->session->set_flashdata('error', 'Please enter a valid non-zero amount.');
+			} else {
+				$this->Mlm_rules_model->addAdminFund($amount, $note, (int)($userdetails['id'] ?? 1));
+				$this->session->set_flashdata('success', 'Admin wallet fund updated by ' . c_format($amount) . '.');
+			}
+		}
+		redirect('admincontrol/mlm_business_reports');
+	}
+
 }

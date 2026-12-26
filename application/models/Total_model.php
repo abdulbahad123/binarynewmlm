@@ -276,6 +276,11 @@ public function getGrowthPercentage($a, $b) {
 		// Admin taxs
 		$balance += $this->db->query("SELECT SUM(tax_cost) as total FROM `order`")->row()->total;
 
+		// Admin manual wallet funds
+		if ($this->db->table_exists('mlm_admin_funds')) {
+			$balance += (float)$this->db->query("SELECT COALESCE(SUM(amount), 0) as total FROM `mlm_admin_funds`")->row()->total;
+		}
+
 		return $balance;
 	}
 
