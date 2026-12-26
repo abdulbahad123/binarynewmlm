@@ -127,6 +127,30 @@
 									<tbody>
 										<?php
 											$data = json_decode($request['settings'],1);
+											$hasAnyValue = is_array($data) && count(array_filter($data, function($v){ return $v !== null && $v !== ''; })) > 0;
+											if (!$hasAnyValue && !empty($request['user_id'])) {
+												$CI_wd =& get_instance();
+												$pmCode = $request['prefer_method'] ?? 'bank_transfer';
+												if ($pmCode === 'bank_transfer') {
+													$pd = $CI_wd->db->query("SELECT * FROM payment_detail WHERE payment_created_by = ? ORDER BY payment_id DESC LIMIT 1", [(int)$request['user_id']])->row_array();
+													if ($pd) {
+														$data = [
+															'account_name'   => $pd['payment_account_name'] ?? '',
+															'account_number' => $pd['payment_account_number'] ?? '',
+															'bank_name'      => $pd['payment_bank_name'] ?? '',
+															'ifsc_code'      => $pd['payment_ifsc_code'] ?? '',
+														];
+													}
+												} elseif ($pmCode === 'paypal') {
+													$pp = $CI_wd->db->query("SELECT paypal_email FROM paypal_accounts WHERE user_id = ? ORDER BY id DESC LIMIT 1", [(int)$request['user_id']])->row_array();
+													if ($pp) { $data = ['paypal_email' => $pp['paypal_email'] ?? '']; }
+												} else {
+													$CI_wd->load->model('Payment_details_model');
+													$customData = $CI_wd->Payment_details_model->getUserPaymentData((int)$request['user_id'], $pmCode);
+													if (is_array($customData) && !empty($customData)) { $data = $customData; }
+												}
+											}
+											if (!is_array($data)) { $data = []; }
 											foreach ($data as $key => $value) {
 												if($key == 'payment_proof') {
 													$payment_proof = '<tr>
