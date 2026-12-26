@@ -10719,12 +10719,17 @@ public function settings_hub() {
 		           redirect('usercontrol/payment_details');
 		       }
 		       
-		       // Get all POST data for this gateway (remove system fields)
+		       // Get all POST data for this gateway (support both prefixed and unprefixed field names)
 		       $gateway_data = array();
 		       foreach ($post as $key => $value) {
+		           if (in_array($key, array('add_custom_gateway', 'gateway_code'), true)) {
+		               continue;
+		           }
 		           if (strpos($key, $gateway_code . '_') === 0) {
 		               $field_name = substr($key, strlen($gateway_code . '_'));
 		               $gateway_data[$field_name] = $value;
+		           } else {
+		               $gateway_data[$key] = $value;
 		           }
 		       }
 		       
