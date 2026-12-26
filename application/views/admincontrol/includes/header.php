@@ -440,13 +440,13 @@
                                                     <span>Shiprocket Settings</span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>
+                                                <?php if(false && can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>
                                                 <a href="<?= base_url('admincontrol/saas_setting') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-building"></i>
                                                     <span><?= __('admin.nav_saas') ?></span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('marketing.deposits') && $sidebar_data['saas_is_enable'] == 1): ?>
+                                                <?php if(false && can_admin('marketing.deposits') && $sidebar_data['saas_is_enable'] == 1): ?>
                                                 <a href="<?= base_url('admincontrol/vendor_deposits') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-hand-holding-usd"></i>
                                                     <span><?= __('admin.nav_deposits') ?></span>
@@ -774,12 +774,12 @@
                                 <?php endif; ?>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>
+                                <?php if(false && can_admin('marketing') && $sidebar_data['saas_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/saas_setting') ?>">
                                     <i class="fas fa-building"></i> <?= __('admin.nav_saas') ?>
                                 </a>
                                 <?php endif; ?>
-                                <?php if(can_admin('marketing.deposits') && $sidebar_data['saas_is_enable'] == 1): ?>
+                                <?php if(false && can_admin('marketing.deposits') && $sidebar_data['saas_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/vendor_deposits') ?>">
                                     <i class="fas fa-hand-holding-usd"></i> <?= __('admin.nav_deposits') ?>
                                 </a>

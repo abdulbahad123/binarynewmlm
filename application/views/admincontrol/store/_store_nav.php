@@ -9,17 +9,11 @@ $_uri = $_ci->uri->uri_string();
 
 $_store_nav_items = [
     ['icon' => 'bi-speedometer2',   'label' => __('admin.overview'),            'url' => base_url('admincontrol/store_dashboard'), 'match' => ['store_dashboard']],
-    ['icon' => 'bi-box-seam',       'label' => __('admin.store_cart_products'), 'url' => base_url('admincontrol/listproduct'),     'match' => ['listproduct']],
-    ['icon' => 'bi-bag-check',      'label' => __('admin.store_sales_products'),'url' => base_url('Productsales/index'),           'match' => ['Productsales', 'productsales', 'product_campaign', 'product_campaign/form']],
+    ['icon' => 'bi-box-seam',       'label' => 'Products',                      'url' => base_url('admincontrol/listproduct'),     'match' => ['listproduct']],
     ['icon' => 'bi-cart3',          'label' => __('admin.orders'),              'url' => base_url('admincontrol/listorders'),      'match' => ['listorders']],
     ['icon' => 'bi-tags',           'label' => __('admin.categories'),          'url' => base_url('admincontrol/store_category'), 'match' => ['store_category']],
-    ['icon' => 'bi-people',         'label' => __('admin.clients'),             'url' => base_url('admincontrol/listclients'),     'match' => ['listclients']],
-    ['icon' => 'bi-graph-up-arrow', 'label' => __('admin.store_analytics'),     'url' => base_url('admincontrol/store_analytics'),'match' => ['store_analytics']],
     ['icon' => 'bi-boxes',          'label' => __('admin.store_inventory'),     'url' => base_url('admincontrol/store_inventory'),'match' => ['store_inventory']],
     ['icon' => 'bi-gear-fill',      'label' => __('admin.store_settings'),      'url' => base_url('admincontrol/store_setting'),  'match' => ['store_setting']],
-    ['icon' => 'bi-funnel-fill',    'label' => __('admin.nav_sales_funnels'),   'url' => base_url('admincontrol/sales_funnels'),  'match' => ['sales_funnels']],
-    ['icon' => 'bi-tag-fill',       'label' => __('admin.funnel_pricing'),      'url' => base_url('admincontrol/funnel_pricing'), 'match' => ['funnel_pricing']],
-    ['icon' => 'bi-code-slash',     'label' => __('admin.nav_store_theme_api'), 'url' => base_url('admincontrol/store_theme_api_doc'), 'match' => ['store_theme_api_doc']],
 ];
 ?>
 <div class="store-subnav-wrap mb-3">

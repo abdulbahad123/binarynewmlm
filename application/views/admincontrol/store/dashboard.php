@@ -114,6 +114,7 @@ $notifications_count = $products->getnotificationnew_count('admin',null);
                     </a>
                 </div>
 
+                <?php if (false): ?>
                 <!-- Theme & Pages -->
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6">
                     <a href="<?= base_url('admincontrol/store_setting#theme_section') ?>" class="text-decoration-none">
@@ -126,6 +127,7 @@ $notifications_count = $products->getnotificationnew_count('admin',null);
                         </div>
                     </a>
                 </div>
+                <?php endif; ?>
 
                 <!-- Shipping & Tax -->
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6">
@@ -205,6 +207,7 @@ $notifications_count = $products->getnotificationnew_count('admin',null);
                     </a>
                 </div>
 
+                <?php if (false): ?>
                 <!-- Clients -->
                 <div class="col-xl-2 col-lg-3 col-md-4 col-6">
                     <a href="<?= base_url('admincontrol/listclients') ?>" class="text-decoration-none">
@@ -270,11 +273,13 @@ $notifications_count = $products->getnotificationnew_count('admin',null);
                         </div>
                     </a>
                 </div>
+                <?php endif; ?>
 
             </div>
         </div>
     </div>
 
+    <?php if (false): ?>
     <!-- ══════════════════════════════════════════════════════════
          SALES FUNNELS BANNER
     ══════════════════════════════════════════════════════════ -->
@@ -308,6 +313,7 @@ $notifications_count = $products->getnotificationnew_count('admin',null);
             </div>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- ══════════════════════════════════════════════════════════
          CHARTS ROW

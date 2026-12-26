@@ -144,6 +144,7 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
                                 <span class="dash-hero-tile-ico dash-tile-analytics"><i class="fas fa-chart-line"></i></span>
                                 <span class="dash-hero-tile-lbl"><?= __('admin.analytics') ?></span>
                             </a>
+                            <?php if (false): ?>
                             <a href="<?= base_url('admincontrol/s2s_analytics') ?>" class="dash-hero-tile" data-bs-toggle="tooltip" title="<?= __('admin.nav_s2s_analytics') ?>">
                                 <span class="dash-hero-tile-ico dash-tile-s2s"><i class="fas fa-server"></i></span>
                                 <span class="dash-hero-tile-lbl">S2S</span>
@@ -152,6 +153,7 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
                                 <span class="dash-hero-tile-ico dash-tile-guide"><i class="fas fa-graduation-cap"></i></span>
                                 <span class="dash-hero-tile-lbl"><?= __('admin.guide') ?></span>
                             </button>
+                            <?php endif; ?>
                             <a href="<?= base_url() ?>" class="dash-hero-tile" target="_blank" data-bs-toggle="tooltip" title="<?= __('admin.view_frontend') ?>">
                                 <span class="dash-hero-tile-ico dash-tile-site"><i class="fas fa-globe"></i></span>
                                 <span class="dash-hero-tile-lbl"><?= __('admin.view_site') ?></span>
@@ -171,7 +173,7 @@ $enable_disable = array ('store_is_enable' => $store_is_enable);
                                 <?= __('admin.nav_quick_create') ?>
                             </div>
                             <div class="dash-hero-qc-items">
-                                <?php if(isset($market_tools_is_enable) && $market_tools_is_enable == 1): ?>
+                                <?php if(false && isset($market_tools_is_enable) && $market_tools_is_enable == 1): ?>
                                 <a href="<?= base_url('integration/integration_tools_form') ?>" class="dash-qb-btn" style="--qb-accent:#6366f1">
                                     <span class="dash-qb-ico" style="background:rgba(99,102,241,.12);color:#6366f1"><i class="fas fa-bullhorn"></i></span>
                                     <span><?= __('admin.nav_create_campaign') ?></span>
