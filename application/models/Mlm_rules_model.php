@@ -718,7 +718,7 @@ class Mlm_rules_model extends CI_Model {
              INNER JOIN users u ON u.id = w.user_id
              WHERE w.status = 1
                AND w.parent_id = 0
-               AND w.amount > 0
+               AND w.amount != 0
                AND w.user_id > 1
              ORDER BY w.user_id ASC, w.id ASC"
         )->result_array();
