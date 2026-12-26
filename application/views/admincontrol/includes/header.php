@@ -634,7 +634,7 @@
                                                     <span><?= __('admin.nav_countries') ?></span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('settings.system')): ?>
+                                                <?php if(false && can_admin('settings.system')): ?>
                                                 <a href="<?= base_url('debug/sysupdatereport') ?>" class="mobile-nav-subitem" target="_blank">
                                                     <i class="fas fa-clipboard-list"></i>
                                                     <span><?= __('admin.nav_system_logs') ?></span>
@@ -656,7 +656,7 @@
                                                     <span><?= __('admin.nav_troubleshoot') ?></span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('settings.system')): ?>
+                                                <?php if(false && can_admin('settings.system')): ?>
                                                 <a href="<?= base_url('/api-home') ?>" class="mobile-nav-subitem" target="_blank">
                                                     <i class="fas fa-book"></i>
                                                     <span><?= __('admin.nav_api_home') ?></span>
@@ -670,7 +670,7 @@
                                                     <span><?= __('admin.nav_admin_api_docs') ?></span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('settings.system')): ?>
+                                                <?php if(false && can_admin('settings.system')): ?>
                                                 <a href="<?= base_url('admincontrol/todolist') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-tasks"></i>
                                                     <span><?= __('admin.nav_todo_list') ?></span>
@@ -682,7 +682,7 @@
                                                     <span><?= __('admin.nav_backup') ?></span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('settings.system')): ?>
+                                                <?php if(false && can_admin('settings.system')): ?>
                                                 <a href="<?= base_url('admincontrol/tutorial') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-graduation-cap"></i>
                                                     <span><?= __('admin.nav_tutorial') ?></span>
@@ -732,7 +732,7 @@
 
                                 <?php if(can_admin('marketing') && $sidebar_data['store_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/store_dashboard') ?>">
-                                    <i class="fas fa-store"></i> <?= __('admin.nav_store') ?>
+                                    <i class="fas fa-store"></i> E-Commerce Store
                                 </a>
                                 <?php endif; ?>
 
@@ -744,7 +744,7 @@
 
                                 <?php if(can_admin('marketing') && $sidebar_data['mlm_is_enable'] == 1): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mlm_settings') ?>">
-                                    <i class="fas fa-project-diagram"></i> <?= __('admin.nav_mlm') ?>
+                                    <i class="fas fa-project-diagram"></i> 10-Level Commissions
                                 </a>
                                 <?php endif; ?>
 
@@ -756,13 +756,13 @@
 
                                 <?php if(can_admin('marketing')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mlm_business_settings') ?>">
-                                    <i class="fas fa-sliders-h"></i> MLM Business Rules
+                                    <i class="fas fa-sliders-h"></i> Business Rules &amp; UPI
                                 </a>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mlm_ranks') ?>">
-                                    <i class="fas fa-medal"></i> MLM Team Ranks
+                                    <i class="fas fa-medal"></i> Team Ranks &amp; Rewards
                                 </a>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mlm_business_reports') ?>">
-                                    <i class="fas fa-chart-line"></i> MLM Business Reports
+                                    <i class="fas fa-chart-line"></i> MLM &amp; Payout Reports
                                 </a>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/store_banners') ?>">
                                     <i class="fas fa-images"></i> Storefront Banners
@@ -834,51 +834,46 @@
                             <div class="dropdown-menu">
                                 <?php if(can_admin('reports.orders')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/store_orders') ?>">
-                                    <i class="fas fa-shopping-cart"></i> <?= __('admin.nav_all_orders') ?>
+                                    <i class="fas fa-shopping-cart"></i> Orders &amp; Payment Proofs
                                 </a>
                                 <?php endif; ?>
-                                <?php if(can_admin('reports')): ?>
+                                <?php if(false && can_admin('reports')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/store_logs') ?>">
                                     <i class="fas fa-stream"></i> <?= __('admin.nav_activity_logs') ?>
                                 </a>
                                 <?php endif; ?>
-                                <?php if(can_admin('reports.s2s')): ?>
+                                <?php if(false && can_admin('reports.s2s')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/s2s_analytics') ?>">
                                     <i class="fas fa-server"></i> <?= __('admin.nav_s2s_analytics') ?? 'S2S Analytics' ?>
                                 </a>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('reports.statistics') || can_admin('reports.transactions')): ?>
+                                <?php if(can_admin('reports.transactions')): ?>
                                 <div class="dropdown-divider"></div>
-                                <h6 class="dropdown-header"><i class="fas fa-chart-pie me-1"></i> <?= __('admin.nav_section_analytics') ?></h6>
-                                <?php if(can_admin('reports.statistics')): ?>
+                                <a class="dropdown-item" href="<?= base_url('reportController/admin_transaction') ?>">
+                                    <i class="fas fa-file-invoice-dollar"></i> Transactions
+                                </a>
+                                <?php endif; ?>
+                                <?php if(false && can_admin('reports.statistics')): ?>
                                 <a class="dropdown-item" href="<?= base_url('incomereport') ?>">
                                     <i class="fas fa-chart-bar"></i> <?= __('admin.nav_user_statistics') ?>
                                 </a>
-                                <?php endif; ?>
-                                <?php if(can_admin('reports.transactions')): ?>
-                                <a class="dropdown-item" href="<?= base_url('reportController/admin_transaction') ?>">
-                                    <i class="fas fa-file-invoice-dollar"></i> <?= __('admin.nav_transactions') ?>
-                                </a>
-                                <?php endif; ?>
-                                <?php if(can_admin('reports.statistics')): ?>
                                 <a class="dropdown-item" href="<?= base_url('reportController/admin_statistics') ?>">
                                     <i class="fas fa-chart-area"></i> <?= __('admin.nav_graphs') ?>
                                 </a>
                                 <?php endif; ?>
-                                <?php endif; ?>
 
                                 <?php if(can_admin('reports.wallet')): ?>
                                 <div class="dropdown-divider"></div>
-                                <h6 class="dropdown-header"><i class="fas fa-wallet me-1"></i> <?= __('admin.nav_section_financial') ?></h6>
+                                <h6 class="dropdown-header"><i class="fas fa-wallet me-1"></i> Payouts &amp; Wallet</h6>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mywallet') ?>">
-                                    <i class="fas fa-wallet"></i> <?= __('admin.nav_wallet') ?>
+                                    <i class="fas fa-wallet"></i> Admin &amp; Member Wallet
                                 </a>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/wallet_requests_list') ?>">
-                                    <i class="fas fa-hand-holding-usd"></i> <?= __('admin.admincontrol_wallet_requests_list') ?>
+                                    <i class="fas fa-hand-holding-usd"></i> Payout Requests
                                 </a>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mass_payout') ?>">
-                                    <i class="fas fa-file-export"></i> <?= __('admin.admincontrol_mass_payout') ?>
+                                    <i class="fas fa-file-export"></i> Mass Payout Export
                                 </a>
                                 <?php endif; ?>
                             </div>
@@ -895,23 +890,27 @@
                             <div class="dropdown-menu dropdown-menu-end">
                                 <?php if(can_admin('settings')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/paymentsetting') ?>">
-                                    <i class="fas fa-sliders-h"></i> <?= __('admin.nav_general_settings') ?>
+                                    <i class="fas fa-sliders-h"></i> General Settings
                                 </a>
                                 <?php endif; ?>
                                 <?php if(can_admin('settings.payment')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/payment_gateway') ?>">
-                                    <i class="fas fa-credit-card"></i> <?= __('admin.nav_payment_gateway') ?>
+                                    <i class="fas fa-credit-card"></i> Payment Gateways (Receive)
+                                </a>
+                                <a class="dropdown-item" href="<?= base_url('admincontrol/withdrawal_payment_gateways') ?>">
+                                    <i class="fas fa-university"></i> Withdrawal Payout Methods
                                 </a>
                                 <?php endif; ?>
-                                <?php if(can_admin('settings.addons')): ?>
+                                <?php if(false && can_admin('settings.addons')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/addons') ?>">
                                     <i class="fas fa-puzzle-piece"></i> <?= __('admin.nav_addons') ?>
                                 </a>
                                 <?php endif; ?>
                                 <?php if(can_admin('settings.mails')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mails') ?>">
-                                    <i class="fas fa-envelope"></i> <?= __('admin.nav_email_templates') ?>
+                                    <i class="fas fa-envelope"></i> Email Templates
                                 </a>
+                                <?php if(false): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/subscriber_list') ?>">
                                     <i class="fas fa-envelope-open-text"></i> <?= __('admin.subscriber_list') ?>
                                 </a>
@@ -919,8 +918,9 @@
                                     <i class="fas fa-envelope-circle-check"></i> <?= __('admin.unsubscribe_list') ?>
                                 </a>
                                 <?php endif; ?>
+                                <?php endif; ?>
 
-                                <?php if(can_admin('settings.theme')): ?>
+                                <?php if(false && can_admin('settings.theme')): ?>
                                 <div class="dropdown-divider"></div>
                                 <h6 class="dropdown-header"><i class="fas fa-palette me-1"></i> <?= __('admin.nav_section_appearance') ?></h6>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/affiliate_theme') ?>">
@@ -933,7 +933,7 @@
                                 <?php endif; ?>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('settings.language') || can_admin('settings')): ?>
+                                <?php if(false && (can_admin('settings.language') || can_admin('settings'))): ?>
 
                                 <div class="dropdown-divider"></div>
                                 <h6 class="dropdown-header"><i class="fas fa-globe me-1"></i> <?= __('admin.nav_section_localization') ?></h6>
@@ -952,10 +952,10 @@
                                 <?php endif; ?>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('settings.system') || can_admin('settings.backup')): ?>
+                                <?php if(false && (can_admin('settings.system') || can_admin('settings.backup'))): ?>
                                 <div class="dropdown-divider"></div>
                                 <h6 class="dropdown-header"><i class="fas fa-server me-1"></i> <?= __('admin.nav_section_system') ?></h6>
-                                <?php if(can_admin('settings.system')): ?>
+                                <?php if(false && can_admin('settings.system')): ?>
                                 <a class="dropdown-item" href="<?= base_url('debug/sysupdatereport') ?>" target="_blank">
                                     <i class="fas fa-clipboard-list"></i> <?= __('admin.nav_system_logs') ?>
                                 </a>
@@ -974,7 +974,7 @@
                                 <?php endif; ?>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('settings.system')): ?>
+                                <?php if(false && can_admin('settings.system')): ?>
                                 <div class="dropdown-divider"></div>
                                 <h6 class="dropdown-header"><i class="fas fa-code me-1"></i> <?= __('admin.nav_section_developer') ?></h6>
                                 <a class="dropdown-item" href="<?= base_url('/api-home') ?>" target="_blank">
@@ -988,10 +988,10 @@
                                 </a>
                                 <?php endif; ?>
 
-                                <?php if(can_admin('settings.system') || can_admin('settings.backup')): ?>
+                                <?php if(false && (can_admin('settings.system') || can_admin('settings.backup'))): ?>
                                 <div class="dropdown-divider"></div>
                                 <h6 class="dropdown-header"><i class="fas fa-toolbox me-1"></i> <?= __('admin.nav_section_tools') ?></h6>
-                                <?php if(can_admin('settings.system')): ?>
+                                <?php if(false && can_admin('settings.system')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/todolist') ?>">
                                     <i class="fas fa-tasks"></i> <?= __('admin.nav_todo_list') ?>
                                 </a>
@@ -1001,7 +1001,7 @@
                                     <i class="fas fa-download"></i> <?= __('admin.nav_backup') ?>
                                 </a>
                                 <?php endif; ?>
-                                <?php if(can_admin('settings.system')): ?>
+                                <?php if(false && can_admin('settings.system')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/tutorial') ?>">
                                     <i class="fas fa-graduation-cap"></i> <?= __('admin.nav_tutorial') ?>
                                 </a>
