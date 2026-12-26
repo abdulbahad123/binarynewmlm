@@ -574,11 +574,6 @@ class Pagebuilder extends MY_Controller {
 
 			if(!empty($data) && $user_type == 'user'){
 
-				if((int)$refid > 0) {
-					$this->load->model('Milestone_model');
-					$this->Milestone_model->evaluateReferralCount((int)$refid);
-				}
-
 				// Telegram message
 				$message = buildTelegramUserRegisterMessage($userData['username'], $userData['email'], $is_vendor);
 				sendTelegramNotification($message, 'user_register');

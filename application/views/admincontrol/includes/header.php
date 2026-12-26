@@ -419,10 +419,6 @@
                                                 </a>
                                                 <?php endif; ?>
                                                 <?php if(can_admin('marketing')): ?>
-                                                <a href="<?= base_url('admincontrol/milestones') ?>" class="mobile-nav-subitem">
-                                                    <i class="fas fa-trophy"></i>
-                                                    <span>Milestones &amp; Rewards</span>
-                                                </a>
                                                 <a href="<?= base_url('admincontrol/mlm_business_settings') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-sliders-h"></i>
                                                     <span>MLM Business Rules</span>
@@ -759,9 +755,6 @@
                                 <?php endif; ?>
 
                                 <?php if(can_admin('marketing')): ?>
-                                <a class="dropdown-item" href="<?= base_url('admincontrol/milestones') ?>">
-                                    <i class="fas fa-trophy"></i> Milestones &amp; Rewards
-                                </a>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mlm_business_settings') ?>">
                                     <i class="fas fa-sliders-h"></i> MLM Business Rules
                                 </a>

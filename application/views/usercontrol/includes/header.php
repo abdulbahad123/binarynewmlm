@@ -964,11 +964,6 @@
                                         <span><?= __('user.leaderboard') ?: 'Leaderboard' ?></span>
                                     </a>
 
-                                    <a href="<?= base_url('usercontrol/milestones') ?>" class="mobile-nav-item">
-                                        <i class="fas fa-flag-checkered"></i>
-                                        <span>Milestones</span>
-                                    </a>
-
                                     <a href="<?= base_url('usercontrol/mlm_business') ?>" class="mobile-nav-item">
                                         <i class="fas fa-sitemap"></i>
                                         <span>MLM &amp; Ranks</span>
@@ -1276,12 +1271,6 @@
                         <li class="nav-item">
                             <a href="<?= base_url('usercontrol/leaderboard') ?>" class="nav-link text-white px-3 py-2 rounded">
                                 <i class="fas fa-trophy me-2"></i><?= __('user.leaderboard') ?: 'Leaderboard' ?>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="<?= base_url('usercontrol/milestones') ?>" class="nav-link text-white px-3 py-2 rounded">
-                                <i class="fas fa-flag-checkered me-2"></i>Milestones
                             </a>
                         </li>
 

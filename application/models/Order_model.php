@@ -144,9 +144,6 @@ class Order_model extends MY_Model{
             
             $this->Mail_model->send_commition_mail($order_id, true);
 
-            $this->load->model('Milestone_model');
-            $this->Milestone_model->evaluatePurchaseMilestonesForOrder((int)$order_id);
-
             $this->load->model('Mlm_rules_model');
             $this->Mlm_rules_model->onOrderApproved((int)$order_id);
 

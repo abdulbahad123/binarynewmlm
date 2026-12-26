@@ -2611,8 +2611,6 @@ public function ajax_login(){
 				}
 
 				if((int)$status == 1) {
-					$this->load->model('Milestone_model');
-					$this->Milestone_model->evaluatePurchaseMilestonesForOrder((int)$order_id);
 					$this->load->model('Mlm_rules_model');
 					$this->Mlm_rules_model->onOrderApproved((int)$order_id);
 				}

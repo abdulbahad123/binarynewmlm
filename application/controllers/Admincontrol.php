@@ -21973,60 +21973,8 @@ class Admincontrol extends MY_Controller {
 	}
 
 	public function milestones() {
-		$userdetails = $this->userdetails();
-		$this->load->model('Milestone_model');
-
-		$editId = (int)$this->input->get('edit');
-		$data['rules'] = $this->Milestone_model->getRules(false);
-		$data['payouts'] = $this->Milestone_model->getPayouts(100);
-		$data['edit_rule'] = $editId > 0 ? $this->Milestone_model->getRule($editId) : null;
-
-		$this->view($data, 'milestones/index');
-	}
-
-	public function milestone_save() {
-		$userdetails = $this->userdetails();
-		$this->load->model('Milestone_model');
-
-		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-			$post = $this->input->post(null, true);
-			$id = (int)($post['id'] ?? 0);
-			$target = (int)($post['target_count'] ?? 0);
-			$bonus = (float)($post['bonus_amount'] ?? 0);
-
-			if ($target < 1 || $bonus <= 0) {
-				$this->session->set_flashdata('error', 'Target milestone number must be at least 1 and bonus amount must be greater than 0.');
-			} else {
-				$this->Milestone_model->saveRule($post, $id);
-				$this->session->set_flashdata('success', $id > 0 ? 'Milestone rule updated successfully.' : 'Milestone rule created successfully.');
-			}
-		}
-
-		redirect('admincontrol/milestones');
-	}
-
-	public function milestone_toggle($id) {
-		$userdetails = $this->userdetails();
-		$this->load->model('Milestone_model');
-		$this->Milestone_model->toggleRule((int)$id);
-		$this->session->set_flashdata('success', 'Milestone rule status updated.');
-		redirect('admincontrol/milestones');
-	}
-
-	public function milestone_delete($id) {
-		$userdetails = $this->userdetails();
-		$this->load->model('Milestone_model');
-		$this->Milestone_model->deleteRule((int)$id);
-		$this->session->set_flashdata('success', 'Milestone rule deleted.');
-		redirect('admincontrol/milestones');
-	}
-
-	public function milestone_recalculate() {
-		$userdetails = $this->userdetails();
-		$this->load->model('Milestone_model');
-		$awarded = $this->Milestone_model->recalculateAll();
-		$this->session->set_flashdata('success', "Recalculation complete. Newly awarded milestone bonuses: {$awarded}.");
-		redirect('admincontrol/milestones');
+		$this->userdetails();
+		redirect('admincontrol/mlm_ranks');
 	}
 
 	public function store_banners() {
