@@ -21,15 +21,6 @@
 			<?php endif; ?>
 		</td>
 		<td>
-			<?php if($value['tran_ids'] != ""): ?>
-				<button class="btn btn-outline-info btn-sm trans_ids" data-trans_ids="<?= $value['tran_ids'] ?>" title="<?= __('admin.view_transaction_ids') ?>">
-					<i class="fas fa-eye me-1"></i><?= __('admin.view') ?>
-				</button>
-			<?php else: ?>
-				<span class="text-muted small"><?= __('admin.no_transactions') ?></span>
-			<?php endif; ?>
-		</td>
-		<td>
 			<div class="fw-bold text-success"><?= c_format($value['total']) ?></div>
 		</td>
 		<td><?= withdrwal_status($value['status']) ?></td>

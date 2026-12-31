@@ -60,7 +60,6 @@
                                     <th class="fw-semibold"><?= __('admin.user') ?></th>
                                     <th class="fw-semibold"><?= __('admin.date') ?></th>
                                     <th class="fw-semibold"><?= __('admin.payment_method') ?></th>
-                                    <th class="fw-semibold"><?= __('admin.transactions_ids') ?></th>
                                     <th class="fw-semibold"><?= __('admin.total') ?></th>
                                     <th class="fw-semibold"><?= __('admin.status') ?></th>
                                     <th class="fw-semibold text-end"><?= __('admin.actions') ?></th>

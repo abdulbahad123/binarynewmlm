@@ -1317,8 +1317,10 @@ if ($this->checkProxyStatus($userIp)) {
 
 	public function clear_coupon() {
 		$this->session->unset_userdata('coupon');
+		$this->session->unset_userdata('form_coupon');
+		$this->session->unset_userdata('form_coupon_discount');
 		$this->Cart->reloadCart();
-		echo json_encode(['success' => true]);
+		$this->output->set_content_type('application/json')->set_output(json_encode(['success' => true]));
 	}
 
 public function ajax_login(){
@@ -1458,7 +1460,7 @@ public function ajax_login(){
 				unset($json['errors']['payment_gateway']);
 			}
 
-			if(isset($data['comment']) && is_array($data['comment'])){
+			if(false && isset($data['comment']) && is_array($data['comment'])){
 				foreach ($data['comment'] as $key => $value) {
 					if(empty($value['comment'])){
 						$json['errors']['comment'][$key] = __('store.comment_can_not_be_blank');
@@ -1545,7 +1547,7 @@ public function ajax_login(){
 				}
 			}
 
-			if(isset($data['comment']) && is_array($data['comment'])){
+			if(false && isset($data['comment']) && is_array($data['comment'])){
 				foreach ($data['comment'] as $key => $value) {
 					if(empty($value['comment'])){
 						$json['errors']['comment'][$key] = __('store.comment_can_not_be_blank');
@@ -1988,7 +1990,7 @@ public function ajax_login(){
 	    
 	    $ordercommentarr= $this->Product_model->getSettings('order_comment');
 
-	    if( is_array($ordercommentarr) && $ordercommentarr["status"]==1 && isset($post['comment']) && is_array($post['comment']))
+	    if( false && is_array($ordercommentarr) && $ordercommentarr["status"]==1 && isset($post['comment']) && is_array($post['comment']))
 	    {
 	        foreach($post['comment'] as $key => $value)
 	        {

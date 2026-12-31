@@ -546,6 +546,18 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                             <i class="fas fa-shopping-cart fs-5 text-dark"></i>
                             <span class="cart-count badge rounded-pill bg-warning text-dark" style="display:none;position:absolute;top:-6px;right:-8px;font-size:10px;">0</span>
                         </span>
+                        <div id="ny-cart-added-popover" style="display:none;position:absolute;top:calc(100% + 12px);right:-6px;z-index:1090;min-width:255px;max-width:300px;background:#ffffff;border:1px solid rgba(16,185,129,0.28);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,0.16);padding:10px 14px;pointer-events:auto;">
+                            <div style="position:absolute;top:-6px;right:18px;width:12px;height:12px;background:#ffffff;border-left:1px solid rgba(16,185,129,0.28);border-top:1px solid rgba(16,185,129,0.28);transform:rotate(45deg);"></div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:28px;height:28px;background:rgba(16,185,129,0.14);color:#10b981;">
+                                    <i class="fas fa-check" style="font-size:13px;"></i>
+                                </span>
+                                <div class="flex-grow-1" style="min-width:0;">
+                                    <div style="font-size:12px;font-weight:700;color:#0f172a;line-height:1.25;">Product added to cart</div>
+                                    <div id="ny-cart-added-name" class="text-truncate" style="font-size:11px;color:#64748b;margin-top:2px;"></div>
+                                </div>
+                            </div>
+                        </div>
                         <small id="cart-sub-total" class="d-none"></small>
                         <!-- Cart Dropdown -->
                         <div class="cart-dropdown s26-cart-flyout" style="display:none">
@@ -930,7 +942,7 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
     <script type="text/javascript">
     function removeAlertsAfterTimeout() {
         window.setTimeout(function() {
-            $(".alert").fadeTo(500, 0).slideUp(500, function() { $(this).remove(); });
+            $(".alert").not(".ny-persist-alert, #min-purchase-warning-banner, #below-min-alert").fadeTo(500, 0).slideUp(500, function() { $(this).remove(); });
         }, 4000);
     }
     removeAlertsAfterTimeout();
@@ -1003,8 +1015,16 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                     success: function(json) {
                         if (json['location']) {
                             updateCart();
-                            $('#cart-confirm #product-name-prev').text(product_name);
-                            $('#cart-confirm').modal('show');
+                            var $popover = $('#ny-cart-added-popover');
+                            $('#ny-cart-added-name').text(product_name || 'Item');
+                            $popover.stop(true, true).fadeIn(180);
+                            var $cartIcon = $('.cart-top .s26-icon-btn');
+                            $cartIcon.css({transition: 'transform 0.2s ease', transform: 'scale(1.18)'});
+                            setTimeout(function() { $cartIcon.css('transform', 'scale(1)'); }, 220);
+                            clearTimeout(window._nyCartPopoverTimer);
+                            window._nyCartPopoverTimer = setTimeout(function() {
+                                $popover.fadeOut(250);
+                            }, 3200);
                         } else {
                             if (json['error']) {
                                 $(".print-message").html(

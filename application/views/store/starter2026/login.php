@@ -269,9 +269,9 @@
                 <div class="modal-body px-4 pb-4">
                     <p class="text-muted mb-3" style="font-size:14px"><?= __('store.forgot_password_desc') ?? 'Enter your email and we\'ll send you a reset link.' ?></p>
                     <div class="s26-form-group">
-                        <div class="s26-input-wrap">
-                            <i class="fas fa-envelope"></i>
-                            <input type="email" name="forgot_email" class="s26-form-input" placeholder="<?= __('store.email_address') ?? 'Email address' ?>" required>
+                        <div class="s26-input-wrap" style="position:relative;">
+                            <i class="fas fa-envelope" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;z-index:2;"></i>
+                            <input type="email" name="forgot_email" class="s26-form-input" style="padding-left:42px;" placeholder="<?= __('store.email_address') ?? 'Email address' ?>" required>
                         </div>
                         <span class="text-danger" style="font-size:13px"></span>
                     </div>

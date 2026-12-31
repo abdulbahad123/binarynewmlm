@@ -47,6 +47,7 @@ $formShown = $activeTab ? true : false;
                             </div>
                         </div>
                     </div>
+                    <?php if (false): ?>
                     <!-- AI Helper -->
                     <div class="col-md-4 col-lg-3">
                         <div class="card border-0 shadow-sm h-100 settings-hub-card" data-tab="ai-helper" role="button">
@@ -117,6 +118,7 @@ $formShown = $activeTab ? true : false;
                             </div>
                         </div>
                     </div>
+                    <?php endif; ?>
                 </div>
             </div>
 

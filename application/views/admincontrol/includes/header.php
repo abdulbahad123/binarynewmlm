@@ -580,7 +580,7 @@
                                                     <span><?= __('admin.nav_general_settings') ?></span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('settings.payment')): ?>
+                                                <?php if(false && can_admin('settings.payment')): ?>
                                                 <a href="<?= base_url('admincontrol/payment_gateway') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-credit-card"></i>
                                                     <span><?= __('admin.nav_payment_gateway') ?></span>
@@ -592,7 +592,7 @@
                                                     <span><?= __('admin.nav_addons') ?></span>
                                                 </a>
                                                 <?php endif; ?>
-                                                <?php if(can_admin('settings.mails')): ?>
+                                                <?php if(false && can_admin('settings.mails')): ?>
                                                 <a href="<?= base_url('admincontrol/mails') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-envelope"></i>
                                                     <span><?= __('admin.nav_email_templates') ?></span>
@@ -894,9 +894,11 @@
                                 </a>
                                 <?php endif; ?>
                                 <?php if(can_admin('settings.payment')): ?>
+                                <?php if(false): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/payment_gateway') ?>">
                                     <i class="fas fa-credit-card"></i> Payment Gateways (Receive)
                                 </a>
+                                <?php endif; ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/withdrawal_payment_gateways') ?>">
                                     <i class="fas fa-university"></i> Withdrawal Payout Methods
                                 </a>
@@ -906,7 +908,7 @@
                                     <i class="fas fa-puzzle-piece"></i> <?= __('admin.nav_addons') ?>
                                 </a>
                                 <?php endif; ?>
-                                <?php if(can_admin('settings.mails')): ?>
+                                <?php if(false && can_admin('settings.mails')): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mails') ?>">
                                     <i class="fas fa-envelope"></i> Email Templates
                                 </a>

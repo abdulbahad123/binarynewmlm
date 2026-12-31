@@ -25,7 +25,7 @@ $needs_payment = !isset($payment_mode) || $payment_mode !== 'no_payment';
 
 <?php
 /* ── Order Comment Fields (both modes, if enabled) ── */
-if (isset($order_comment_setting) && !empty($order_comment_setting['status'])): ?>
+if (false && isset($order_comment_setting) && !empty($order_comment_setting['status'])): ?>
 <div class="s26-order-comments-confirm mt-3 mb-3">
     <?php foreach ($order_comment_setting['title'] as $key => $value): ?>
     <fieldset class="s26-checkout-card mb-3" style="border:1px solid var(--s26-border);border-radius:var(--s26-radius);padding:16px;">

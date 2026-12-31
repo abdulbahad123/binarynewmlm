@@ -390,7 +390,7 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                 $belowMinPurchase = ($minPurchaseReq > 0 && $currentGrandTotal < $minPurchaseReq);
                 $shortBy = max(0, $minPurchaseReq - $currentGrandTotal);
             ?>
-            <div class="alert alert-warning d-flex align-items-center gap-3 mb-3 shadow-sm <?= $belowMinPurchase ? '' : 'd-none' ?>" id="min-purchase-warning-banner" style="border-radius:12px;">
+            <div class="alert alert-warning ny-persist-alert d-flex align-items-center gap-3 mb-3 shadow-sm <?= $belowMinPurchase ? '' : 'd-none' ?>" id="min-purchase-warning-banner" style="border-radius:12px;">
                 <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
                 <div>
                     <strong>Minimum Purchase Required: <?= c_format($minPurchaseReq) ?></strong>
@@ -542,7 +542,7 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                             <div class="warning-div mt-3"></div>
 
                             <div class="mt-4">
-                                <div id="below-min-alert" class="alert alert-danger small mb-3 <?= $belowMinPurchase ? '' : 'd-none' ?>">
+                                <div id="below-min-alert" class="alert alert-danger ny-persist-alert small mb-3 <?= $belowMinPurchase ? '' : 'd-none' ?>">
                                     <i class="fas fa-ban me-1"></i>
                                     Order total is below the minimum required purchase of <strong><?= c_format($minPurchaseReq) ?></strong>.
                                 </div>
@@ -702,12 +702,18 @@ $(".cart-step").on('click', '.btn-apply-coupon', function() {
     });
 });
 
-$(".cart-step").on('click', '.btn-remove-coupon', function() {
+$(".cart-step").on('click', '.btn-remove-coupon', function(e) {
+    e.preventDefault();
     $.ajax({
         url: '<?= base_url('store/clear_coupon') ?>',
         type: 'POST',
         dataType: 'json',
-        success: function() { getCart(); }
+        success: function() {
+            getCart();
+            if (typeof updateCart === 'function') {
+                updateCart();
+            }
+        }
     });
 });
 
@@ -921,6 +927,7 @@ function syncMinPurchaseState() {
     var grandTotal = parseFloat($('#checkout-cart-form').attr('data-grand-total') || '0');
     if (isNaN(grandTotal)) grandTotal = 0;
     var below = (minReq > 0 && grandTotal < minReq);
+    var shortBy = Math.max(0, minReq - grandTotal);
     var $btn = $('.confirm-order');
     var $banner = $('#min-purchase-warning-banner');
     var $alert = $('#below-min-alert');
@@ -928,6 +935,18 @@ function syncMinPurchaseState() {
         $btn.prop('disabled', true).css({opacity: 0.55, cursor: 'not-allowed'});
         $banner.removeClass('d-none');
         $alert.removeClass('d-none');
+        $('#min-purchase-short-amt, #min-purchase-modal-short').text('₹' + shortBy.toLocaleString('en-IN', {maximumFractionDigits: 2}));
+        if (!window._minPurchaseModalShown && $('#min-purchase-modal').length) {
+            window._minPurchaseModalShown = true;
+            try {
+                var modalEl = document.getElementById('min-purchase-modal');
+                if (window.bootstrap && bootstrap.Modal) {
+                    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                } else {
+                    $('#min-purchase-modal').modal('show');
+                }
+            } catch (e) {}
+        }
     } else {
         $btn.prop('disabled', false).css({opacity: '', cursor: ''});
         $banner.addClass('d-none');
@@ -1093,3 +1112,30 @@ $(function(){
 });
 </script>
 <?php endif; ?>
+
+<!-- Minimum Purchase Requirement Modal -->
+<div class="modal fade" id="min-purchase-modal" tabindex="-1" aria-labelledby="minPurchaseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius:18px;overflow:hidden;">
+            <div class="modal-body text-center p-4 p-md-5" style="background:linear-gradient(180deg,#fffbeb 0%,#ffffff 45%);">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:68px;height:68px;background:rgba(245,158,11,0.16);color:#d97706;">
+                    <i class="fas fa-shopping-bag fa-2x"></i>
+                </div>
+                <h5 class="fw-bold mb-2" id="minPurchaseModalLabel" style="color:#0f172a;">
+                    Minimum Purchase Required: <?= c_format($minPurchaseReq) ?>
+                </h5>
+                <p class="text-muted mb-4" style="font-size:14px;line-height:1.6;">
+                    Please add <strong id="min-purchase-modal-short" style="color:#b45309;"><?= c_format($shortBy) ?></strong> more to your cart to proceed with checkout and activate your membership.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+                    <a href="<?= $base_url ?>category" class="btn btn-warning fw-semibold px-4 py-2 text-dark" style="border-radius:10px;">
+                        <i class="fas fa-plus-circle me-1"></i> Shop More Products
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal" style="border-radius:10px;">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
