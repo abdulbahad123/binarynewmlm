@@ -1249,5 +1249,6 @@ window.confirmDelete = function(message, callback) {
 <script src="<?= base_url('assets/template/js/theme-toggle.js') ?>?v=<?= av() ?>"></script>
 <script src="<?= base_url('assets/template/js/dashboard-animations.js') ?>?v=<?= av() ?>"></script>
 
+<?php $demo_enquiry_source = 'binary_mlm'; include(APPPATH . 'views/includes/demo_enquiry_widget.php'); ?>
  </body>
 </html>
