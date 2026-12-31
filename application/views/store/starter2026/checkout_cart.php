@@ -128,7 +128,7 @@ if ($_cartGrandTotal <= 0 && !empty($totals)) {
             ?>
             <div class="s26-checkout-cart__total-row <?= $is_grand ? 's26-checkout-cart__total-row--grand' : '' ?>">
                 <span><?= $label ?></span>
-                <span class="fw-bold"><?= c_format($amount) ?></span>
+                <span class="fw-bold"><?= c_format($amount, true, false, true) ?></span>
             </div>
             <?php endforeach; ?>
         </div>

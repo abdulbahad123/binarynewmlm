@@ -141,7 +141,7 @@ class Currency {
 	}
 }
 
-	function c_format($amount = 0, $format = true, $decimal_place = false) {
+	function c_format($amount = 0, $format = true, $decimal_place = false, $no_shorten = false) {
 	    $CI =& get_instance();
 	    $currency = isset($_SESSION['userCurrency']) ? $_SESSION['userCurrency'] : '';
 	    $replace_comma_symbol = ",";
@@ -167,7 +167,7 @@ class Currency {
 	    $shorten_suffix = "";
 	    $shorten_amount = $amount;
 
-	    if ($enable_shorten == 1) {
+	    if ($enable_shorten == 1 && !$no_shorten) {
 	        if ($amount >= 10000000) {
 	            $shorten_amount = round($amount / 10000000, 2);
 	            $shorten_suffix = " Cr";

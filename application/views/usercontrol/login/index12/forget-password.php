@@ -26,7 +26,7 @@
                 <div class="mb-4 idx12-stagger-3">
                     <div class="form-floating idx12-input-group">
                         <input type="email" class="form-control idx12-input" id="idx12-email" name="email"
-                               placeholder="<?= __('front.email_address') ?>" required>
+                               placeholder=" " required>
                         <label for="idx12-email">
                             <i class="bi bi-envelope-fill me-2" style="color:var(--idx12-primary-light)"></i><?= __('front.email_address') ?>
                         </label>

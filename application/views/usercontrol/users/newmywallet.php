@@ -19,7 +19,7 @@
                     <strong class="fs-6"><?= c_format($user_totals['user_balance']) ?></strong>
                 </div>
                 <div class="d-flex justify-content-between align-items-center">
-                    <small class="opacity-75"><?= __('user.paid_balance') ?>:</small>
+                    <small class="opacity-75">Withdrawal Amount:</small>
                     <strong class="fs-6"><?= c_format($user_totals['wallet_accept_amount']); ?></strong>
                 </div>
             </div>

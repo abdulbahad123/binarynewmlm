@@ -372,31 +372,39 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
 
         <!-- ═══════════════ RESPONSIVE 2-COL CHECKOUT (hidden until logged in) ═══════════════ -->
         <div class="checkout-main-grid" style="<?= (!$is_logged && empty($is_guest_flow)) ? 'display:none;' : '' ?>">
-        <div class="row g-4 align-items-start">
-        <div class="col-lg-5 cart-wrapper">
-            <?php
-                $CI_chk =& get_instance();
-                $CI_chk->load->model('Mlm_rules_model');
-                $CI_chk->load->model('Cart');
-                $mlmCheckoutRules = $CI_chk->Mlm_rules_model->getSettings();
-                $loggedBuyer = $CI_chk->Cart->is_logged();
-                $loggedBuyerId = !empty($loggedBuyer['id']) ? (int)$loggedBuyer['id'] : 0;
-                $minPurchaseReq = $CI_chk->Mlm_rules_model->isMinPurchaseRequiredForUser($loggedBuyerId) ? (float)($mlmCheckoutRules['min_purchase_amount'] ?? 0) : 0;
-                $currentGrandTotal = isset($totals['total']['amount']) ? (float)$totals['total']['amount'] : 0;
-                if ($currentGrandTotal <= 0 && !empty($totals)) {
-                    $lastTot = end($totals);
-                    $currentGrandTotal = (float)($lastTot['amount'] ?? 0);
-                }
-                $belowMinPurchase = ($minPurchaseReq > 0 && $currentGrandTotal < $minPurchaseReq);
-                $shortBy = max(0, $minPurchaseReq - $currentGrandTotal);
-            ?>
-            <div class="alert alert-warning ny-persist-alert d-flex align-items-center gap-3 mb-3 shadow-sm <?= $belowMinPurchase ? '' : 'd-none' ?>" id="min-purchase-warning-banner" style="border-radius:12px;">
-                <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
+        <?php
+            $CI_chk =& get_instance();
+            $CI_chk->load->model('Mlm_rules_model');
+            $CI_chk->load->model('Cart');
+            $mlmCheckoutRules = $CI_chk->Mlm_rules_model->getSettings();
+            $loggedBuyer = $CI_chk->Cart->is_logged();
+            $loggedBuyerId = !empty($loggedBuyer['id']) ? (int)$loggedBuyer['id'] : 0;
+            $minPurchaseReq = $CI_chk->Mlm_rules_model->isMinPurchaseRequiredForUser($loggedBuyerId) ? (float)($mlmCheckoutRules['min_purchase_amount'] ?? 0) : 0;
+            $currentGrandTotal = isset($totals['total']['amount']) ? (float)$totals['total']['amount'] : 0;
+            if ($currentGrandTotal <= 0 && !empty($totals)) {
+                $lastTot = end($totals);
+                $currentGrandTotal = (float)($lastTot['amount'] ?? 0);
+            }
+            $belowMinPurchase = ($minPurchaseReq > 0 && $currentGrandTotal < $minPurchaseReq);
+            $shortBy = max(0, $minPurchaseReq - $currentGrandTotal);
+        ?>
+        <div class="alert ny-persist-alert d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 shadow-sm <?= $belowMinPurchase ? '' : 'd-none' ?>" id="min-purchase-warning-banner" style="border-radius:14px;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:1px solid rgba(245,158,11,0.45);padding:14px 18px;">
+            <div class="d-flex align-items-center gap-3">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:42px;height:42px;background:rgba(245,158,11,0.2);color:#d97706;">
+                    <i class="fas fa-exclamation-triangle fa-lg"></i>
+                </span>
                 <div>
-                    <strong>Minimum Purchase Required: <?= c_format($minPurchaseReq) ?></strong>
-                    <div class="small">Please add <strong id="min-purchase-short-amt"><?= c_format($shortBy) ?></strong> more to proceed with checkout and activate your membership.</div>
+                    <div class="fw-bold" style="color:#92400e;font-size:15px;">Minimum Purchase Required: <?= c_format($minPurchaseReq, true, false, true) ?></div>
+                    <div class="small" style="color:#78350f;">Please add <strong id="min-purchase-short-amt"><?= c_format($shortBy, true, false, true) ?></strong> more to proceed with checkout and activate your membership.</div>
                 </div>
             </div>
+            <a href="<?= $base_url ?>category" class="btn btn-warning btn-sm fw-semibold px-3 py-2 text-dark flex-shrink-0" style="border-radius:8px;">
+                <i class="fas fa-plus-circle me-1"></i> Shop More Products
+            </a>
+        </div>
+
+        <div class="row g-4 align-items-start">
+        <div class="col-lg-5 cart-wrapper">
             <div class="s26-checkout-card checkout-setp cart-step">
                 <div class="s26-checkout-card__header">
                     <i class="fas fa-receipt"></i>
@@ -480,18 +488,16 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                 </div>
             </div>
             <?php } ?>
-        </div>
 
-        <!-- ═══════════════ PAYMENT SECTION ═══════════════ -->
-        <?php
-        $check_total_for_skip_payment = 1;
-        foreach ($totals as $key => $value) {
-            $check_total_for_skip_payment = $value['amount'];
-        }
+            <!-- ═══════════════ PAYMENT SECTION (Right Column) ═══════════════ -->
+            <?php
+            $check_total_for_skip_payment = 1;
+            foreach ($totals as $key => $value) {
+                $check_total_for_skip_payment = $value['amount'];
+            }
 
-        if($check_total_for_skip_payment > 0) { ?>
-        <div class="non-confirm">
-            <div class="checkout-payments mt-4" <?= (!$is_logged) ? (empty($is_guest_flow) ? 'style="display:none;"' : "") : ""; ?>>
+            if($check_total_for_skip_payment > 0) { ?>
+            <div class="checkout-payments <?= (!empty($is_guest_flow) || $allow_shipping) ? 'mt-4' : '' ?>" <?= (!$is_logged) ? (empty($is_guest_flow) ? 'style="display:none;"' : "") : ""; ?>>
                 <div class="s26-checkout-card checkout-setp">
                     <div class="s26-checkout-card__header">
                         <i class="fas fa-credit-card"></i>
@@ -544,7 +550,7 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                             <div class="mt-4">
                                 <div id="below-min-alert" class="alert alert-danger ny-persist-alert small mb-3 <?= $belowMinPurchase ? '' : 'd-none' ?>">
                                     <i class="fas fa-ban me-1"></i>
-                                    Order total is below the minimum required purchase of <strong><?= c_format($minPurchaseReq) ?></strong>.
+                                    Order total is below the minimum required purchase of <strong><?= c_format($minPurchaseReq, true, false, true) ?></strong>.
                                 </div>
                                 <button type="button" class="s26-btn-primary s26-btn--lg w-100 justify-content-center confirm-order" <?= $belowMinPurchase ? 'disabled style="opacity:0.55;cursor:not-allowed;"' : '' ?>>
                                     <i class="fas fa-lock me-2"></i>
@@ -559,10 +565,8 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                     </div>
                 </div>
             </div>
-        </div>
-        <?php } else { ?>
-        <div class="non-confirm">
-            <div class="checkout-payments mt-4" <?= (!$is_logged) ? (empty($is_guest_flow) ? 'style="display:none;"' : "") : ""; ?>>
+            <?php } else { ?>
+            <div class="checkout-payments <?= (!empty($is_guest_flow) || $allow_shipping) ? 'mt-4' : '' ?>" <?= (!$is_logged) ? (empty($is_guest_flow) ? 'style="display:none;"' : "") : ""; ?>>
                 <div class="s26-checkout-card checkout-setp">
                     <div class="s26-checkout-card__body">
                         <div class="s26-checkout-confirm-wrap">
@@ -583,8 +587,8 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
                     </div>
                 </div>
             </div>
+            <?php } ?>
         </div>
-        <?php } ?>
         </div>
         </div>
 
@@ -935,18 +939,7 @@ function syncMinPurchaseState() {
         $btn.prop('disabled', true).css({opacity: 0.55, cursor: 'not-allowed'});
         $banner.removeClass('d-none');
         $alert.removeClass('d-none');
-        $('#min-purchase-short-amt, #min-purchase-modal-short').text('₹' + shortBy.toLocaleString('en-IN', {maximumFractionDigits: 2}));
-        if (!window._minPurchaseModalShown && $('#min-purchase-modal').length) {
-            window._minPurchaseModalShown = true;
-            try {
-                var modalEl = document.getElementById('min-purchase-modal');
-                if (window.bootstrap && bootstrap.Modal) {
-                    bootstrap.Modal.getOrCreateInstance(modalEl).show();
-                } else {
-                    $('#min-purchase-modal').modal('show');
-                }
-            } catch (e) {}
-        }
+        $('#min-purchase-short-amt').text('₹' + shortBy.toLocaleString('en-IN', {maximumFractionDigits: 2}));
     } else {
         $btn.prop('disabled', false).css({opacity: '', cursor: ''});
         $banner.addClass('d-none');
@@ -985,7 +978,10 @@ $("#login-form").on('submit', function(){
         success: function(result){
             $this.find(".has-error").removeClass("has-error");
             $this.find("span.text-danger").remove();
-            if(result['success']) location = '<?= $checkout_url ?>';
+            if(result['success']) {
+                try { sessionStorage.setItem('ny_reg_success_toast', '1'); } catch (e) {}
+                location = '<?= $checkout_url ?>';
+            }
             if(result['errors']){
                 $.each(result['errors'], function(i,j){
                     if(i=='captch_response' && typeof gcaptch['client_login'] != 'undefined') grecaptcha.reset(gcaptch['client_login']);
@@ -1033,7 +1029,10 @@ $("#register-form").on('submit', function(e){
         success: function(result){
             $this.find(".has-error").removeClass("has-error");
             $this.find("span.text-danger").remove();
-            if(result['success']) location = '<?= $checkout_url ?>';
+            if(result['success']) {
+                try { sessionStorage.setItem('ny_reg_success_toast', '1'); } catch (e) {}
+                location = '<?= $checkout_url ?>';
+            }
             if(result['errors']){
                 $.each(result['errors'], function(i,j){
                     if(i=='captch_response' && typeof gcaptch['client_register'] != 'undefined') grecaptcha.reset(gcaptch['client_register']);
@@ -1113,29 +1112,23 @@ $(function(){
 </script>
 <?php endif; ?>
 
-<!-- Minimum Purchase Requirement Modal -->
-<div class="modal fade" id="min-purchase-modal" tabindex="-1" aria-labelledby="minPurchaseModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg" style="border-radius:18px;overflow:hidden;">
-            <div class="modal-body text-center p-4 p-md-5" style="background:linear-gradient(180deg,#fffbeb 0%,#ffffff 45%);">
-                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:68px;height:68px;background:rgba(245,158,11,0.16);color:#d97706;">
-                    <i class="fas fa-shopping-bag fa-2x"></i>
-                </div>
-                <h5 class="fw-bold mb-2" id="minPurchaseModalLabel" style="color:#0f172a;">
-                    Minimum Purchase Required: <?= c_format($minPurchaseReq) ?>
-                </h5>
-                <p class="text-muted mb-4" style="font-size:14px;line-height:1.6;">
-                    Please add <strong id="min-purchase-modal-short" style="color:#b45309;"><?= c_format($shortBy) ?></strong> more to your cart to proceed with checkout and activate your membership.
-                </p>
-                <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
-                    <a href="<?= $base_url ?>category" class="btn btn-warning fw-semibold px-4 py-2 text-dark" style="border-radius:10px;">
-                        <i class="fas fa-plus-circle me-1"></i> Shop More Products
-                    </a>
-                    <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal" style="border-radius:10px;">
-                        Close
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<script>
+$(function() {
+    try {
+        if (sessionStorage.getItem('ny_reg_success_toast') === '1') {
+            sessionStorage.removeItem('ny_reg_success_toast');
+            var $toast = $(
+                '<div id="ny-reg-success-toast" class="shadow-lg" style="position:fixed;top:20px;right:20px;z-index:1095;max-width:380px;background:#ffffff;border:1px solid rgba(16,185,129,0.35);border-left:4px solid #10b981;border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;">' +
+                    '<span class="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:32px;height:32px;background:rgba(16,185,129,0.14);color:#10b981;"><i class="fas fa-check"></i></span>' +
+                    '<div class="flex-grow-1">' +
+                        '<div style="font-size:13.5px;font-weight:700;color:#0f172a;">Registration Successful!</div>' +
+                        '<div style="font-size:12.5px;color:#475569;margin-top:2px;">You registered successfully. Purchase a product to activate your membership.</div>' +
+                    '</div>' +
+                    '<button type="button" class="btn-close btn-sm flex-shrink-0" onclick="$(this).closest(\'#ny-reg-success-toast\').fadeOut(200,function(){$(this).remove();});" aria-label="Close"></button>' +
+                '</div>'
+            ).hide().appendTo('body').fadeIn(220);
+            setTimeout(function() { $toast.fadeOut(350, function() { $(this).remove(); }); }, 6500);
+        }
+    } catch (e) {}
+});
+</script>

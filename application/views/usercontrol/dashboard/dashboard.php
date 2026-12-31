@@ -348,7 +348,7 @@ else                 $greeting = __('user.good_evening');
               <i class="fas fa-check-double"></i>
             </div>
             <div class="pipe-amount" style="color:#15803d"><?= _v15_compact_number($wPaid) ?></div>
-            <div class="pipe-label" style="color:#16a34a"><?= __('user.total_paid') ?></div>
+            <div class="pipe-label" style="color:#16a34a">Withdrawal Amount</div>
             <small style="font-size:.72rem; color:#22c55e; display:block; margin-top:4px"><?= __('user.all_time') ?></small>
           </div>
         </div>

@@ -940,6 +940,19 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
 
     <!-- Flash message auto-remove -->
     <script type="text/javascript">
+    window.nyShowCartAddedPopover = function(productName) {
+        var $popover = $('#ny-cart-added-popover');
+        $('#ny-cart-added-name').text(productName || 'Item');
+        $popover.stop(true, true).fadeIn(180);
+        var $cartIcon = $('.cart-top .s26-icon-btn');
+        $cartIcon.css({transition: 'transform 0.2s ease', transform: 'scale(1.18)'});
+        setTimeout(function() { $cartIcon.css('transform', 'scale(1)'); }, 220);
+        clearTimeout(window._nyCartPopoverTimer);
+        window._nyCartPopoverTimer = setTimeout(function() {
+            $popover.fadeOut(250);
+        }, 3200);
+    };
+
     function removeAlertsAfterTimeout() {
         window.setTimeout(function() {
             $(".alert").not(".ny-persist-alert, #min-purchase-warning-banner, #below-min-alert").fadeTo(500, 0).slideUp(500, function() { $(this).remove(); });
@@ -1013,19 +1026,10 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                     beforeSend: function() { $this.btn("loading"); },
                     complete: function() { $this.btn("reset"); },
                     success: function(json) {
-                        if (json['location']) {
-                            updateCart();
-                            var $popover = $('#ny-cart-added-popover');
-                            $('#ny-cart-added-name').text(product_name || 'Item');
-                            $popover.stop(true, true).fadeIn(180);
-                            var $cartIcon = $('.cart-top .s26-icon-btn');
-                            $cartIcon.css({transition: 'transform 0.2s ease', transform: 'scale(1.18)'});
-                            setTimeout(function() { $cartIcon.css('transform', 'scale(1)'); }, 220);
-                            clearTimeout(window._nyCartPopoverTimer);
-                            window._nyCartPopoverTimer = setTimeout(function() {
-                                $popover.fadeOut(250);
-                            }, 3200);
-                        } else {
+        if (json['location']) {
+            updateCart();
+            window.nyShowCartAddedPopover(product_name);
+        } else {
                             if (json['error']) {
                                 $(".print-message").html(
                                     '<div class="alert alert-danger alert-dismissible fade show" role="alert">' +
@@ -1581,8 +1585,9 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                 }
                 bootstrap.Modal.getOrCreateInstance(document.getElementById('nyQuickViewModal')).hide();
                 if (typeof updateCart === 'function') { updateCart(); }
-                $('#product-name-prev').text(qvProduct.product_name);
-                bootstrap.Modal.getOrCreateInstance(document.getElementById('cart-confirm')).show();
+                if (typeof window.nyShowCartAddedPopover === 'function') {
+                    window.nyShowCartAddedPopover(qvProduct.product_name || 'Product');
+                }
             },
             error: function() {
                 $btn.prop('disabled', false).html('<i class="fas fa-cart-plus me-2"></i>Add To Cart');
@@ -1606,8 +1611,10 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                 $btn.prop('disabled', false);
                 if (res && res.error) { alert(res.error); return; }
                 if (typeof updateCart === 'function') { updateCart(); }
-                $('#product-name-prev').text('Product');
-                bootstrap.Modal.getOrCreateInstance(document.getElementById('cart-confirm')).show();
+                var pName = $btn.closest('.ny-prod-card, .product-card, .s26-product-card').find('.ny-prod-title, .product-title, h3, h4, h5, a').first().text().trim() || 'Product';
+                if (typeof window.nyShowCartAddedPopover === 'function') {
+                    window.nyShowCartAddedPopover(pName);
+                }
             },
             error: function() { $btn.prop('disabled', false); }
         });
