@@ -153,42 +153,42 @@ $formShown = $activeTab ? true : false;
                         <i class="bi bi-envelope-fill me-1"></i><?= __('admin.email_setting') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'ai-helper' ? 'active' : '' ?>" data-bs-toggle="tab" href="#ai-helper" role="tab">
                         <i class="bi bi-robot me-1"></i><?= __('admin.ai_helper') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'telegram-setting' ? 'active' : '' ?>" data-bs-toggle="tab" href="#telegram-setting" role="tab">
                         <i class="bi bi-telegram me-1"></i><?= __('admin.telegram_setting') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'tracking' ? 'active' : '' ?>" data-bs-toggle="tab" href="#tracking" role="tab">
                         <i class="bi bi-bar-chart-line-fill me-1"></i><?= __('admin.tracking') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'fraud' ? 'active' : '' ?>" data-bs-toggle="tab" href="#fraud" role="tab">
                         <i class="bi bi-shield-lock-fill me-1"></i><?= __('admin.fraud') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'googleads-setting' ? 'active' : '' ?>" data-bs-toggle="tab" href="#googleads-setting" role="tab">
                         <i class="bi bi-google me-1"></i><?= __('admin.googleads') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'googlerecaptcha-setting' ? 'active' : '' ?>" data-bs-toggle="tab" href="#googlerecaptcha-setting" role="tab">
                         <i class="bi bi-shield-check me-1"></i><?= __('admin.googlerecaptcha') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'user-dashboard-setting' ? 'active' : '' ?>" data-bs-toggle="tab" href="#user-dashboard-setting" role="tab">
                         <i class="bi bi-people-fill me-1"></i><?= __('admin.user_dashboard') ?>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item d-none">
                     <a class="nav-link px-2 <?= $activeTab === 'theme' ? 'active' : '' ?>" data-bs-toggle="tab" href="#theme" role="tab">
                         <i class="bi bi-palette-fill me-1"></i><?= __('admin.theme_design') ?>
                     </a>
@@ -1320,7 +1320,7 @@ $formShown = $activeTab ? true : false;
 
 
     <!-- Site Scripts Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingScripts">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseScripts" aria-expanded="false" aria-controls="collapseScripts">
                 <i class="bi bi-file-code-fill me-2"></i> <?= __('admin.scripts_settings') ?>
@@ -1516,7 +1516,7 @@ $formShown = $activeTab ? true : false;
     $site_url = $_SERVER['REQUEST_SCHEME'].'://'.$_SERVER['HTTP_HOST'].''.$_SERVER['REDIRECT_URL'];
     $root = rtrim($site_url, 'admincontrol/paymentsetting/');
     ?>
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingSecurity">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSecurity" aria-expanded="false" aria-controls="collapseSecurity">
                 <i class="bi bi-shield-lock-fill me-2"></i> <?= __('admin.security_settings') ?>
@@ -1622,7 +1622,7 @@ $formShown = $activeTab ? true : false;
 
 
     <!-- AI Suggestions Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingAISuggestions">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAISuggestions" aria-expanded="false" aria-controls="collapseAISuggestions">
                 <i class="bi bi-cpu me-2"></i> <?= __('admin.ai_suggestions_settings') ?>
@@ -1646,7 +1646,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- Terms & Condition Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingTerms">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTerms" aria-expanded="false" aria-controls="collapseTerms">
                 <i class="bi bi-file-text me-2"></i> <?= __('admin.terms_and_condition') ?>
@@ -1694,7 +1694,7 @@ $formShown = $activeTab ? true : false;
 
 
     <!-- Amazon S3 Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingStore">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStore" aria-expanded="false" aria-controls="collapseStore">
                 <i class="bi bi-cloud-upload-fill me-2"></i> <?= __('admin.amazon_s3_storage') ?>
@@ -1718,7 +1718,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- Language Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingLanguage">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLanguage" aria-expanded="false" aria-controls="collapseLanguage">
                 <i class="bi bi-translate me-2"></i> <?= __('admin.language_settings') ?>
@@ -1736,7 +1736,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- Currency Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingCurrency">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCurrency" aria-expanded="false" aria-controls="collapseCurrency">
                 <i class="bi bi-currency-exchange me-2"></i> <?= __('admin.currency_settings') ?>
@@ -1801,7 +1801,7 @@ $formShown = $activeTab ? true : false;
      ?>
 
     <!-- Time Zone Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingTimeZone">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTimeZone" aria-expanded="false" aria-controls="collapseTimeZone">
                 <i class="bi bi-clock-history me-2"></i> <?= __('admin.time_zone') ?>
@@ -1820,7 +1820,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- Registration Form Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingRegistrationForm">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRegistrationForm" aria-expanded="false" aria-controls="collapseRegistrationForm">
                 <i class="bi bi-person-plus-fill me-2"></i> <?= __('admin.registration_form') ?>
@@ -1875,7 +1875,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- Notification Email Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingNotificationEmail">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNotificationEmail" aria-expanded="false" aria-controls="collapseNotificationEmail">
                 <i class="bi bi-envelope-fill me-2"></i> <?= __('admin.notification_email') ?>
@@ -1890,7 +1890,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- Session Timeout Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingSessionTimeout">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSessionTimeout" aria-expanded="false" aria-controls="collapseSessionTimeout">
                 <i class="bi bi-hourglass-split me-2"></i> <?= __('admin.admin_session_timeout') ?>
@@ -1905,7 +1905,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- User Session Timeout Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingUserSessionTimeout">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUserSessionTimeout" aria-expanded="false" aria-controls="collapseUserSessionTimeout">
                 <i class="bi bi-hourglass-bottom me-2"></i> <?= __('admin.user_session_timeout') ?>
@@ -1920,7 +1920,7 @@ $formShown = $activeTab ? true : false;
     </div>
 
     <!-- Notification Sound Settings -->
-    <div class="accordion-item">
+    <div class="accordion-item d-none">
         <h2 class="accordion-header" id="headingNotificationSound">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNotificationSound" aria-expanded="false" aria-controls="collapseNotificationSound">
                 <i class="bi bi-volume-up-fill me-2"></i> <?= __('admin.notification_sound') ?>
