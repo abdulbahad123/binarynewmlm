@@ -86,11 +86,11 @@
 									</div>
 									<div class="card-body">
 										<div class="table-responsive mlm_css-table-responsive" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-											<table class="table table-striped table-hover" id="tbl_refer_level" style="min-width: 800px;">
+											<table class="table table-striped table-hover" id="tbl_refer_level">
 												<thead class="table-dark">
 													<tr>
 														<th class="text-center" style="min-width: 60px;"><?= __('admin.level_mlm') ?></th>
-														<th class="text-center" style="min-width: 150px;">
+														<th class="text-center d-none" style="min-width: 150px;">
 															<div class="d-flex flex-column align-items-center">
 																<span class="fw-bold small"><?= __('admin.cpr_cost') ?></span>
 																<select class="form-select form-select-sm refer-reg-symball-select mt-1" name="referlevel[reg_comission_type]">
@@ -111,17 +111,17 @@
 																</select>
 															</div>
 														</th>
-														<th class="text-center" style="min-width: 100px;">
+														<th class="text-center d-none" style="min-width: 100px;">
 															<div class="d-flex flex-column align-items-center">
 																<span class="fw-bold small"><?= __('admin.clicks_count') ?></span>
 															</div>
 														</th>
-														<th class="text-center" style="min-width: 120px;">
+														<th class="text-center d-none" style="min-width: 120px;">
 															<div class="d-flex flex-column align-items-center">
 																<span class="fw-bold small"><?= __('admin.cpc_cost') ?></span>
 															</div>
 														</th>
-														<th class="text-center" style="min-width: 120px;">
+														<th class="text-center d-none" style="min-width: 120px;">
 															<div class="d-flex flex-column align-items-center">
 																<span class="fw-bold small"><?= __('admin.cpa_cost') ?></span>
 															</div>
@@ -132,7 +132,7 @@
 													<?php for ($level =1; $level <= $levels; $level++) { ?>
 														<tr>
 															<td class="text-center fw-bold"><?= $level ?></td>
-															<td>
+															<td class="d-none">
 																<div class="input-group input-group-sm mlm_css-input-group-sm">
 																	<input type="number" step="any" name="referlevel_<?= $level ?>[reg_commission]" value="<?php echo ${"referlevel_". $level}['reg_commission'] ?>" class="form-control" placeholder="0.00" />
 																	<span class="input-group-text refer-reg-symball">%</span>
@@ -144,16 +144,16 @@
 																	<span class="input-group-text refer-symball">%</span>
 																</div>
 															</td>
-															<td>
+															<td class="d-none">
 																<input type="number" step="any" name="referlevel_<?= $level ?>[commition]" value="<?php echo ${"referlevel_". $level}['commition'] ?>" class="form-control form-control-sm" placeholder="0" />
 															</td>
-															<td>
+															<td class="d-none">
 																<div class="input-group input-group-sm mlm_css-input-group-sm">
 																	<input type="number" step="any" name="referlevel_<?= $level ?>[ex_commition]" value="<?php echo ${"referlevel_". $level}['ex_commition'] ?>" class="form-control" placeholder="0.00" />
 																	<span class="input-group-text"><?= $CurrencySymbol ?></span>
 																</div>
 															</td>
-															<td>
+															<td class="d-none">
 																<div class="input-group input-group-sm mlm_css-input-group-sm">
 																	<input type="number" step="any" name="referlevel_<?= $level ?>[ex_action_commition]" value="<?php echo ${"referlevel_". $level}['ex_action_commition'] ?>" class="form-control" placeholder="0.00" />
 																	<span class="input-group-text"><?= $CurrencySymbol ?></span>
