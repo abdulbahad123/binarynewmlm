@@ -9,7 +9,7 @@ $_uri = $_ci->uri->uri_string();
 $_wallet_nav_items = [
     ['icon' => 'bi-list-ul',           'label' => __('admin.transactions'),           'url' => base_url('admincontrol/mywallet'),                    'match' => ['mywallet']],
     ['icon' => 'bi-hand-index',        'label' => __('admin.menu_withdraw_request'),  'url' => base_url('admincontrol/wallet_requests_list'),        'match' => ['wallet_requests_list', 'wallet_requests_details']],
-    ['icon' => 'bi-file-earmark-arrow-up', 'label' => __('admin.admincontrol_mass_payout'), 'url' => base_url('admincontrol/mass_payout'),          'match' => ['mass_payout']],
+    // ['icon' => 'bi-file-earmark-arrow-up', 'label' => __('admin.admincontrol_mass_payout'), 'url' => base_url('admincontrol/mass_payout'),          'match' => ['mass_payout']],
     ['icon' => 'bi-credit-card',       'label' => __('admin.withdrawal_payment_gateways'), 'url' => base_url('admincontrol/withdrawal_payment_gateways'), 'match' => ['withdrawal_payment_gateways']],
     ['icon' => 'bi-gear-fill',         'label' => __('admin.wallet_setting'),          'url' => base_url('admincontrol/wallet_setting'),              'match' => ['wallet_setting']],
 ];

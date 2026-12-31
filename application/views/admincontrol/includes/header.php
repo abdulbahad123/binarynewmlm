@@ -555,10 +555,12 @@
                                                     <i class="fas fa-hand-holding-usd"></i>
                                                     <span><?= __('admin.admincontrol_wallet_requests_list') ?></span>
                                                 </a>
+                                                <?php if (false): ?>
                                                 <a href="<?= base_url('admincontrol/mass_payout') ?>" class="mobile-nav-subitem">
                                                     <i class="fas fa-file-export"></i>
                                                     <span><?= __('admin.admincontrol_mass_payout') ?></span>
                                                 </a>
+                                                <?php endif; ?>
                                                 <?php endif; ?>
                                             </div>
                                         </div>
@@ -872,9 +874,11 @@
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/wallet_requests_list') ?>">
                                     <i class="fas fa-hand-holding-usd"></i> Payout Requests
                                 </a>
+                                <?php if (false): ?>
                                 <a class="dropdown-item" href="<?= base_url('admincontrol/mass_payout') ?>">
                                     <i class="fas fa-file-export"></i> Mass Payout Export
                                 </a>
+                                <?php endif; ?>
                                 <?php endif; ?>
                             </div>
                         </div>
