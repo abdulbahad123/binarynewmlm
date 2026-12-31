@@ -5,7 +5,11 @@
     if($SiteSetting['google_analytics']){ echo $SiteSetting['google_analytics']; }
     if($SiteSetting['faceboook_pixel']){ echo $SiteSetting['faceboook_pixel']; }
 
-    $logo = 'assets/images/nooryak_networkloog.png';
+    $logo = !empty($SiteSetting['front-side-themes-logo'])
+        ? 'assets/images/site/' . $SiteSetting['front-side-themes-logo']
+        : (!empty($SiteSetting['admin-side-logo'])
+            ? 'assets/images/site/' . $SiteSetting['admin-side-logo']
+            : 'assets/images/nooryak_networkloog.png');
     echo '<link rel="icon" href="'. base_url('assets/images/' . ($SiteSetting['favicon'] ? 'site/'.$SiteSetting['favicon'] : 'fav.png')) .'" type="image/*" sizes="16x16">';
 
     $global_script_status = (array)json_decode($SiteSetting['global_script_status'],1);

@@ -53,9 +53,16 @@ $is_rtl = (isset($store_setting['store_direction']) && $store_setting['store_dir
 // $category_tree is always set by Storeapp::view() fallback — no DB call needed here
 
 // Logo helpers
-$logo = (!empty($store_setting['logo']))
-    ? base_url('assets/images/site/' . $store_setting['logo'])
-    : base_url('assets/store/default/img/logo.png');
+$_site_logo_setting = $this->Product_model->getSettings('site');
+if (!empty($store_setting['logo'])) {
+    $logo = base_url('assets/images/site/' . $store_setting['logo']);
+} elseif (!empty($_site_logo_setting['front-side-themes-logo'])) {
+    $logo = base_url('assets/images/site/' . $_site_logo_setting['front-side-themes-logo']);
+} elseif (!empty($_site_logo_setting['admin-side-logo'])) {
+    $logo = base_url('assets/images/site/' . $_site_logo_setting['admin-side-logo']);
+} else {
+    $logo = base_url('assets/images/nooryak_networkloog.png');
+}
 
 $storelogoheight    = 36;
 $storelogowidthstr  = '';
@@ -448,8 +455,8 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                 <!-- Logo -->
                 <a class="s26-logo flex-shrink-0" href="<?= $home_link ?>">
                     <img alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak Network') ?>"
-                         src="<?= base_url('assets/images/nooryak_networkloog.png') ?>"
-                         onerror="this.src='<?= $logo ?>';"
+                         src="<?= $logo ?>"
+                         onerror="this.src='<?= base_url('assets/images/nooryak_networkloog.png') ?>';"
                          height="48"
                          style="width:auto;max-height:50px;object-fit:contain;"
                     >
@@ -713,8 +720,8 @@ $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https'
                 <div class="col-lg-3 col-md-6">
                     <div class="mb-3">
                         <a href="<?= $home_link ?>">
-                            <img src="<?= base_url('assets/images/nooryak_networkloog.png') ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak Network') ?>"
-                                 onerror="this.src='<?= $logo ?>';"
+                            <img src="<?= $logo ?>" alt="<?= htmlspecialchars($store_setting['name'] ?? 'Nooryak Network') ?>"
+                                 onerror="this.src='<?= base_url('assets/images/nooryak_networkloog.png') ?>';"
                                  height="48"
                                  style="width:auto;max-height:52px;object-fit:contain;">
                         </a>

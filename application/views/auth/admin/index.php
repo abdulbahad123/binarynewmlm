@@ -35,7 +35,9 @@ if (isset($theme['admin_login_background_option']) && $theme['admin_login_backgr
 } else {
     $branding_style = "background-image: url('".base_url('assets/template/images/bg-main.png')."'); background-size: cover; background-position: center; background-repeat: no-repeat;";
 }
-$logo = base_url('assets/images/nooryak_networkloog.png');
+$logo = !empty($setting['admin-side-logo'])
+    ? base_url('assets/images/site/' . $setting['admin-side-logo'])
+    : base_url('assets/images/nooryak_networkloog.png');
 ?>
 <div class="admin-login-page admin-login-split min-vh-100">
     <div class="admin-login-branding<?= $overlay_class ?>" style="<?= $branding_style ?>">
