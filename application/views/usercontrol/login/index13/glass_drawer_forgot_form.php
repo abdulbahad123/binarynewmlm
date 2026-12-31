@@ -18,7 +18,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 			       class="form-control glass-input"
 			       id="glass-drawer-forgot-email"
 			       name="email"
-			       placeholder="<?= htmlspecialchars(__('front.enter_email'), ENT_QUOTES, 'UTF-8') ?>"
+			       placeholder=" "
 			       required>
 			<label for="glass-drawer-forgot-email">
 				<i class="bi bi-envelope-fill me-2"></i><?= __('front.email_address') ?>
