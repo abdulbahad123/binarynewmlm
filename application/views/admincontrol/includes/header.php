@@ -352,8 +352,8 @@
                         </div>
                          <?php endif; ?>
 
-                        <!-- Settings Panel Toggle -->
-                        <button class="btn text-white border-0" onclick="toggleSettingsPanel()">
+                        <!-- Settings Panel Toggle (hidden) -->
+                        <button class="btn text-white border-0 d-none" onclick="toggleSettingsPanel()">
                             <i class="fas fa-ellipsis-v"></i>
                         </button>
                     </div>
@@ -1020,8 +1020,8 @@
                 </div>
             </div>
 
-            <!-- Settings Panel -->
-            <div class="settings-panel" id="settingsPanel">
+            <!-- Settings Panel (Admin Assistant - hidden) -->
+            <div class="settings-panel d-none" id="settingsPanel">
                 <div class="settings-panel-header">
                     <h5 class="mb-0">
                         <i class="fas fa-robot me-2"></i><?= __('admin.admin_assistant') ?>
@@ -1174,7 +1174,7 @@
             </div>
 
             <!-- Settings Panel Overlay -->
-            <div class="settings-overlay" id="settingsOverlay" onclick="toggleSettingsPanel()"></div>
+            <div class="settings-overlay d-none" id="settingsOverlay" onclick="toggleSettingsPanel()"></div>
 
             <!-- ======================================================
                  NOTIFICATIONS OFFCANVAS PANEL
