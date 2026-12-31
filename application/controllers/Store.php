@@ -1128,12 +1128,13 @@ if ($this->checkProxyStatus($userIp)) {
 		}
 		$data = $payload;
 
-			// Detect page refresh after confirm_order — restore confirm/payment step
+			// Detect page refresh after confirm_order — restore confirm/payment step only for the logged-in owner
 			$data['confirm_html'] = '';
 			$uncompleted_id = $this->session->userdata('uncompleted_id');
-			if ($uncompleted_id) {
+			$logged_client = $this->Cart->is_logged();
+			if ($uncompleted_id && !empty($logged_client['id'])) {
 				$uncompletedData = $this->Product_model->getByField('uncompleted_payment', 'id', $uncompleted_id);
-				if (!empty($uncompletedData) && empty($uncompletedData['completed_id'])) {
+				if (!empty($uncompletedData) && empty($uncompletedData['completed_id']) && (int)$uncompletedData['user_id'] === (int)$logged_client['id']) {
 					$paymentGateway  = $this->session->userdata('payment_gateway');
 					$paymentGateways = $this->session->userdata('payment_gateways');
 					if ($paymentGateway && !empty($paymentGateways) && isset($paymentGateways[$paymentGateway])) {
@@ -2874,6 +2875,8 @@ public function ajax_login(){
 					$json['success'] =  __('user.youve_successfully_registered');
 					$user_details_array = $this->user->login( $this->input->post('username',true) );
 					$this->session->set_userdata(array('client'=>$user_details_array));
+					$this->session->unset_userdata('uncompleted_id');
+					$this->session->unset_userdata('payment_gateway');
 
 					$notificationData = array(
 						'notification_url'          => '/userslist',

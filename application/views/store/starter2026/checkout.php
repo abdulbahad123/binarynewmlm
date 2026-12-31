@@ -1101,7 +1101,7 @@ function isNumberKey(evt){
     return true;
 }
 </script>
-<?php if(!empty($confirm_html)): ?>
+<?php if(!empty($confirm_html) && $is_logged): ?>
 <script>
 $(function(){
     $("#checkout-confirm").html(<?= json_encode($confirm_html) ?>);
