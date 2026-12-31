@@ -44,8 +44,6 @@ if (!function_exists('_v15_time_ago')) {
 }
 if (!function_exists('_v15_compact_number')) {
     function _v15_compact_number($n) {
-        if ($n >= 1000000) return round($n / 1000000, 1) . __('user.num_suffix_m');
-        if ($n >= 1000)    return round($n / 1000, 1)    . __('user.num_suffix_k');
         return number_format($n);
     }
 }

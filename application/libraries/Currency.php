@@ -167,7 +167,7 @@ class Currency {
 	    $shorten_suffix = "";
 	    $shorten_amount = $amount;
 
-	    if ($enable_shorten == 1 && !$no_shorten) {
+	    if (false && $enable_shorten == 1 && !$no_shorten) {
 	        if ($amount >= 10000000) {
 	            $shorten_amount = round($amount / 10000000, 2);
 	            $shorten_suffix = " Cr";

@@ -88,6 +88,7 @@ $route['store/toggle_wishlist'] = "store/toggle_wishlist";
 $route['store/page/(:any)'] = "store/page/$1";
 $route['store/checkout'] = "store/checkout";
 $route['store/add_coupon'] = "store/add_coupon";
+$route['store/clear_coupon'] = "store/clear_coupon";
 $route['store/add_to_cart'] = "store/add_to_cart";
 $route['store/thankyou/(:any)'] = "store/thankyou/$1";
 $route['store/(:any)/product/(:any)'] = "store/product/$1/$2";
