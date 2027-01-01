@@ -24,7 +24,7 @@ $__demo_src_tag = $__demo_project . '_' . $__demo_panel;
 .ny-dm-field{position:relative}
 .ny-dm-field i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:13px;pointer-events:none}
 .ny-dm-input,.ny-dm-textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.45);color:#fff;font-size:13.5px;padding:10px 13px;outline:none;transition:border-color .2s,box-shadow .2s}
-.ny-dm-input{padding-left:38px}
+.ny-dm-input{padding-left:40px !important}
 .ny-dm-textarea{resize:none}
 .ny-dm-input::placeholder,.ny-dm-textarea::placeholder{color:#64748b}
 .ny-dm-input:focus,.ny-dm-textarea:focus{border-color:#37d4c7;box-shadow:0 0 0 3px rgba(55,212,199,.18)}
