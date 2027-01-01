@@ -3,59 +3,137 @@ $__demo_project = isset($demo_enquiry_source) ? $demo_enquiry_source : 'mlm';
 $__demo_panel   = (strpos(uri_string(), 'admincontrol') !== false) ? 'admin' : 'user';
 $__demo_src_tag = $__demo_project . '_' . $__demo_panel;
 ?>
-<div id="ny-demo-restricted-modal" style="display:none;position:fixed;inset:0;z-index:99990;background:rgba(5,6,15,0.78);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
-  <div style="position:relative;width:100%;max-width:440px;background:#161229;border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:28px 24px;text-align:center;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,0.55);font-family:Inter,system-ui,sans-serif;">
-    <button type="button" id="ny-dr-close-x" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.08);border:0;color:#cbd5e1;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;">&times;</button>
-    <div style="width:54px;height:54px;border-radius:16px;margin:0 auto 14px;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.35);display:flex;align-items:center;justify-content:center;color:#fcd34d;font-size:22px;">
-      <i class="fas fa-lock"></i>
-    </div>
-    <h4 style="margin:0 0 8px;font-weight:800;font-size:19px;color:#fff;">Testing Software — Restricted</h4>
-    <p style="margin:0 0 20px;font-size:13.5px;line-height:1.55;color:#cbd5e1;">
-      This is a <strong style="color:#fcd34d;">testing / demo version</strong> of the software. Create, Edit, Update, and Delete (CRUD) operations are disabled. To unlock full features, please buy the software.
-    </p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-      <button type="button" id="ny-dr-enquire-btn" style="border:0;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,#752878,#cd1a7e,#fdaea1);">
-        <i class="fas fa-shopping-bag me-1"></i> Buy Software / Enquire
-      </button>
-      <button type="button" id="ny-dr-close-btn" style="border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;color:#e2e8f0;background:rgba(255,255,255,0.06);cursor:pointer;">
-        Close
-      </button>
+<style>
+.ny-dm-overlay{display:none;position:fixed;inset:0;z-index:99995;background:rgba(6,4,14,.8);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.ny-dm-card{position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;overflow-x:hidden;background:rgba(19,15,38,.96);border:1px solid rgba(255,255,255,.15);border-radius:24px;box-shadow:0 28px 80px rgba(0,0,0,.65);color:#fff;animation:nyDmFadeUp .28s cubic-bezier(.22,1,.36,1)}
+.ny-dm-card--sm{max-width:440px;text-align:center}
+.ny-dm-bar{height:6px;width:100%;background:linear-gradient(90deg,#752878,#cd1a7e 55%,#37d4c7)}
+.ny-dm-body{padding:28px 26px}
+.ny-dm-close{position:absolute;top:18px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:#cbd5e1;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.ny-dm-close:hover{background:rgba(255,255,255,.16);color:#fff}
+.ny-dm-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(55,212,199,.32);background:rgba(55,212,199,.1);color:#5eead4}
+.ny-dm-badge--amber{border-color:rgba(251,191,36,.32);background:rgba(245,158,11,.12);color:#fcd34d}
+.ny-dm-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;padding-right:36px}
+.ny-dm-icon{width:48px;height:48px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#752878,#cd1a7e,#fdaea1);color:#fff;font-size:20px;box-shadow:0 10px 24px rgba(205,26,126,.3)}
+.ny-dm-icon--lock{width:64px;height:64px;margin:0 auto 14px;background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(244,63,94,.22));border:1px solid rgba(251,191,36,.35);color:#fcd34d;font-size:24px;box-shadow:none}
+.ny-dm-icon--ok{width:64px;height:64px;margin:0 auto 14px;background:rgba(16,185,129,.2);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;font-size:26px;box-shadow:none}
+.ny-dm-title{margin:6px 0 2px;font-size:20px;font-weight:800;color:#fff;line-height:1.25}
+.ny-dm-sub{margin:0;font-size:12.5px;color:#94a3b8;line-height:1.45}
+.ny-dm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.ny-dm-label{display:block;margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#cbd5e1}
+.ny-dm-field{position:relative}
+.ny-dm-field i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:13px;pointer-events:none}
+.ny-dm-input,.ny-dm-textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.45);color:#fff;font-size:13.5px;padding:10px 13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.ny-dm-input{padding-left:38px}
+.ny-dm-textarea{resize:none}
+.ny-dm-input::placeholder,.ny-dm-textarea::placeholder{color:#64748b}
+.ny-dm-input:focus,.ny-dm-textarea:focus{border-color:#37d4c7;box-shadow:0 0 0 3px rgba(55,212,199,.18)}
+.ny-dm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ny-dm-actions--center{justify-content:center}
+.ny-dm-btn{border:0;border-radius:12px;padding:11px 22px;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:filter .2s,transform .15s}
+.ny-dm-btn:hover{filter:brightness(1.07)}
+.ny-dm-btn--teal{background:linear-gradient(135deg,#37d4c7,#14b8a6);color:#062124;box-shadow:0 8px 22px rgba(55,212,199,.28)}
+.ny-dm-btn--pink{background:linear-gradient(135deg,#752878,#cd1a7e,#fdaea1);color:#fff;box-shadow:0 8px 22px rgba(205,26,126,.3)}
+.ny-dm-btn--ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;font-weight:600}
+.ny-dm-err{display:none;margin-bottom:14px;padding:10px 14px;border-radius:12px;background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.35);color:#fecdd3;font-size:12.5px}
+@keyframes nyDmFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){
+  .ny-dm-grid{grid-template-columns:1fr}
+  .ny-dm-body{padding:22px 18px}
+  .ny-dm-actions{flex-direction:column-reverse}
+  .ny-dm-btn{width:100%}
+}
+</style>
+
+<div id="ny-demo-restricted-modal" class="ny-dm-overlay" style="z-index:99990;">
+  <div class="ny-dm-card ny-dm-card--sm">
+    <div class="ny-dm-bar"></div>
+    <div class="ny-dm-body">
+      <button type="button" id="ny-dr-close-x" class="ny-dm-close" aria-label="Close">&times;</button>
+      <div class="ny-dm-icon ny-dm-icon--lock"><i class="fas fa-lock"></i></div>
+      <span class="ny-dm-badge ny-dm-badge--amber"><i class="fas fa-sparkles"></i> Demo Environment</span>
+      <h4 class="ny-dm-title" style="margin-top:12px;">Testing Software &mdash; Restricted</h4>
+      <p class="ny-dm-sub" style="margin:8px 0 0;font-size:13.5px;color:#cbd5e1;">
+        This is a <strong style="color:#fcd34d;">testing / demo version</strong> of the software. Create, Edit, Update, and Delete (CRUD) operations are disabled. To unlock full features, please purchase the software.
+      </p>
+      <div class="ny-dm-actions ny-dm-actions--center" style="margin-top:22px;">
+        <button type="button" id="ny-dr-enquire-btn" class="ny-dm-btn ny-dm-btn--pink">
+          <i class="fas fa-shopping-bag"></i> Buy Software / Enquire
+        </button>
+        <button type="button" id="ny-dr-close-btn" class="ny-dm-btn ny-dm-btn--ghost">Close</button>
+      </div>
     </div>
   </div>
 </div>
 
-<div id="ny-demo-enquiry-modal" style="display:none;position:fixed;inset:0;z-index:99995;background:rgba(5,6,15,0.78);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
-  <div style="position:relative;width:100%;max-width:500px;background:#161229;border:1px solid rgba(255,255,255,0.16);border-radius:20px;padding:26px 24px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,0.55);font-family:Inter,system-ui,sans-serif;">
-    <button type="button" id="ny-enq-close-x" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.08);border:0;color:#cbd5e1;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;">&times;</button>
-    <div id="ny-enq-form-wrap">
-      <div style="margin-bottom:16px;">
-        <h4 style="margin:0 0 4px;font-weight:800;font-size:18px;color:#fff;">Buy / Request Full Software</h4>
-        <p style="margin:0;font-size:12.5px;color:#94a3b8;">Share your details and our team will contact you shortly.</p>
+<div id="ny-demo-enquiry-modal" class="ny-dm-overlay">
+  <div class="ny-dm-card">
+    <div class="ny-dm-bar"></div>
+    <div class="ny-dm-body">
+      <button type="button" id="ny-enq-close-x" class="ny-dm-close" aria-label="Close">&times;</button>
+      <div id="ny-enq-form-wrap">
+        <div class="ny-dm-head">
+          <div class="ny-dm-icon"><i class="fas fa-comment-dots"></i></div>
+          <div>
+            <span class="ny-dm-badge">Quick Demo Enquiry</span>
+            <h4 class="ny-dm-title">Buy / Request Full Software</h4>
+            <p class="ny-dm-sub">Share your details and our team will reach out with pricing &amp; live setup.</p>
+          </div>
+        </div>
+        <div id="ny-enq-error" class="ny-dm-err"></div>
+        <form id="ny-enq-form">
+          <div class="ny-dm-grid">
+            <div>
+              <label class="ny-dm-label">Full Name *</label>
+              <div class="ny-dm-field">
+                <i class="fas fa-user"></i>
+                <input type="text" id="ny-enq-name" class="ny-dm-input" required placeholder="Your full name">
+              </div>
+            </div>
+            <div>
+              <label class="ny-dm-label">Email Address *</label>
+              <div class="ny-dm-field">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="ny-enq-email" class="ny-dm-input" required placeholder="you@example.com">
+              </div>
+            </div>
+          </div>
+          <div class="ny-dm-grid">
+            <div>
+              <label class="ny-dm-label">Phone / WhatsApp</label>
+              <div class="ny-dm-field">
+                <i class="fas fa-phone"></i>
+                <input type="text" id="ny-enq-phone" class="ny-dm-input" placeholder="+91 98765 43210">
+              </div>
+            </div>
+            <div>
+              <label class="ny-dm-label">Company (Optional)</label>
+              <div class="ny-dm-field">
+                <i class="fas fa-building"></i>
+                <input type="text" id="ny-enq-company" class="ny-dm-input" placeholder="Your company name">
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="ny-dm-label">Message / Requirement *</label>
+            <textarea id="ny-enq-message" class="ny-dm-textarea" required rows="3" placeholder="Tell us which features, customizations, or timeline you need..."></textarea>
+          </div>
+          <div class="ny-dm-actions">
+            <button type="button" id="ny-enq-later-btn" class="ny-dm-btn ny-dm-btn--ghost">Later</button>
+            <button type="submit" id="ny-enq-submit-btn" class="ny-dm-btn ny-dm-btn--teal">
+              <i class="fas fa-paper-plane"></i> Submit Enquiry
+            </button>
+          </div>
+        </form>
       </div>
-      <div id="ny-enq-error" style="display:none;margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.35);color:#fecdd3;font-size:12px;"></div>
-      <form id="ny-enq-form">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-          <input type="text" id="ny-enq-name" required placeholder="Full Name *" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(0,0,0,0.38);color:#fff;font-size:12.5px;box-sizing:border-box;">
-          <input type="email" id="ny-enq-email" required placeholder="Email *" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(0,0,0,0.38);color:#fff;font-size:12.5px;box-sizing:border-box;">
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-          <input type="text" id="ny-enq-phone" placeholder="Phone / WhatsApp" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(0,0,0,0.38);color:#fff;font-size:12.5px;box-sizing:border-box;">
-          <input type="text" id="ny-enq-company" placeholder="Company (Optional)" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(0,0,0,0.38);color:#fff;font-size:12.5px;box-sizing:border-box;">
-        </div>
-        <textarea id="ny-enq-message" required rows="3" placeholder="Tell us about your requirement *" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(0,0,0,0.38);color:#fff;font-size:12.5px;box-sizing:border-box;margin-bottom:14px;"></textarea>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button type="button" id="ny-enq-later-btn" style="border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:9px 16px;font-size:12.5px;font-weight:600;color:#cbd5e1;background:rgba(255,255,255,0.06);cursor:pointer;">Later</button>
-          <button type="submit" id="ny-enq-submit-btn" style="border:0;border-radius:10px;padding:9px 18px;font-size:12.5px;font-weight:700;color:#0f172a;background:#37d4c7;cursor:pointer;">Submit Enquiry</button>
-        </div>
-      </form>
-    </div>
-    <div id="ny-enq-success-wrap" style="display:none;text-align:center;padding:18px 8px;">
-      <div style="width:52px;height:52px;border-radius:16px;margin:0 auto 12px;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.35);display:flex;align-items:center;justify-content:center;color:#34d399;font-size:22px;">
-        <i class="fas fa-check"></i>
+      <div id="ny-enq-success-wrap" style="display:none;text-align:center;padding:24px 8px;">
+        <div class="ny-dm-icon ny-dm-icon--ok"><i class="fas fa-check"></i></div>
+        <h4 class="ny-dm-title">Enquiry Submitted!</h4>
+        <p class="ny-dm-sub" style="max-width:340px;margin:8px auto 22px;font-size:13.5px;color:#cbd5e1;">
+          Thank you for your interest. Our team will contact you shortly with pricing, live demo access, and deployment details.
+        </p>
+        <button type="button" id="ny-enq-done-btn" class="ny-dm-btn ny-dm-btn--teal">Continue Exploring</button>
       </div>
-      <h4 style="margin:0 0 6px;font-weight:800;font-size:18px;color:#fff;">Enquiry Submitted!</h4>
-      <p style="margin:0 0 18px;font-size:13px;color:#cbd5e1;">Thank you! Our team will contact you shortly.</p>
-      <button type="button" id="ny-enq-done-btn" style="border:0;border-radius:10px;padding:9px 22px;font-size:13px;font-weight:700;color:#0f172a;background:#37d4c7;cursor:pointer;">Continue</button>
     </div>
   </div>
 </div>
@@ -89,12 +167,12 @@ $__demo_src_tag = $__demo_project . '_' . $__demo_panel;
   document.getElementById('ny-enq-later-btn').onclick = hideEnquiry;
   document.getElementById('ny-enq-done-btn').onclick = hideEnquiry;
 
-  // Auto-popup enquiry form after 1 minute once per session
+  // Auto-popup enquiry form after 35 seconds once per session
   if (!sessionStorage.getItem('ny_enquiry_popup_shown')) {
     setTimeout(function () {
       sessionStorage.setItem('ny_enquiry_popup_shown', '1');
       showEnquiry(SOURCE);
-    }, 60000);
+    }, 35000);
   }
 
   document.getElementById('ny-enq-form').addEventListener('submit', function (e) {
@@ -132,11 +210,10 @@ $__demo_src_tag = $__demo_project . '_' . $__demo_panel;
       })
       .finally(function () {
         btn.disabled = false;
-        btn.textContent = 'Submit Enquiry';
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Enquiry';
       });
   });
 
-  // Restrict mutating CRUD form submissions in demo mode (leave search/login/filter alone)
   function isCrudUrl(url) {
     if (!url) return false;
     var u = String(url).toLowerCase();
